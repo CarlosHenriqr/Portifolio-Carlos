@@ -115,9 +115,9 @@ const translations = {
     projects: [
       {
         name: "Taskio",
-        type: "Productivity Platform",
+        type: "Freelance Platform for Tech Professionals",
         context:
-          "A modern platform for organizing tasks, projects, priorities, deadlines and collaborative workflows through a clear, responsive interface.",
+          "A freelance platform that connects technology professionals with opportunities, enabling them to showcase their skills and collaborate on projects.",
         decision:
           "Full-stack architecture, authentication, data persistence, reusable components, API integration and Git-based version control.",
       },
@@ -205,9 +205,9 @@ const translations = {
     projects: [
       {
         name: "Taskio",
-        type: "Plataforma de Produtividade",
+        type: "Plataforma Freelancer para Profissionais de Tecnologia",
         context:
-          "Uma plataforma moderna para organizar tarefas, projetos, prioridades, prazos e fluxos colaborativos por meio de uma interface clara e responsiva.",
+          "Uma plataforma freelancer voltada a profissionais da área de tecnologia, conectando talentos a oportunidades para apresentar suas habilidades e colaborar em projetos.",
         decision:
           "Arquitetura full-stack, autenticação, persistência, componentes reutilizáveis, integração de APIs e versionamento com Git.",
       },

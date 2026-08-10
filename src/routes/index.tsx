@@ -117,7 +117,7 @@ const translations = {
         name: "Taskio",
         type: "Freelance Platform for Tech Professionals",
         context:
-          "A freelance platform that connects technology professionals with opportunities, enabling them to showcase their skills and collaborate on projects.",
+          "A freelance platform that connects technology professionals and clients through smart matching based on each professional's stack and technical skills.",
         decision:
           "Full-stack architecture, authentication, data persistence, reusable components, API integration and Git-based version control.",
       },
@@ -207,7 +207,7 @@ const translations = {
         name: "Taskio",
         type: "Plataforma Freelancer para Profissionais de Tecnologia",
         context:
-          "Uma plataforma freelancer voltada a profissionais da área de tecnologia, conectando talentos a oportunidades para apresentar suas habilidades e colaborar em projetos.",
+          "Uma plataforma freelancer voltada a profissionais da área de tecnologia, conectando talentos e clientes por meio de matching inteligente baseado em currículo, stack e habilidades técnicas.",
         decision:
           "Arquitetura full-stack, autenticação, persistência, componentes reutilizáveis, integração de APIs e versionamento com Git.",
       },

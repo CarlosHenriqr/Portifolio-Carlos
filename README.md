@@ -1,35 +1,97 @@
 # Portfólio — Carlos Henrique Ramos
 
-Meu site pessoal: projetos, tecnologias e informações profissionais.
+Site pessoal e portfólio profissional de **Carlos Henrique Ramos**, desenvolvedor júnior na Essentia Group. O projeto apresenta trajetória, tecnologias e projetos selecionados, com conteúdo em português e inglês.
 
-🌐 **Ao vivo:** https://carlosdev.carloshenriqueramos41.workers.dev/
+🌐 **Acesse:** [carlosdev.carloshenriqueramos41.workers.dev](https://carlosdev.carloshenriqueramos41.workers.dev/)
+
+## Sobre o projeto
+
+Este repositório contém o código-fonte do meu portfólio: uma aplicação web rápida, responsiva e bilíngue (PT/EN), pensada para apresentar meu trabalho de forma clara para recrutadores, clientes e outros desenvolvedores.
+
+### Funcionalidades
+
+- **Conteúdo bilíngue** — alternância entre português e inglês, com todo o texto centralizado em `src/content/portfolio.ts`
+- **Seções completas** — sobre, stack, projetos, jornada profissional e contato
+- **Projetos em destaque** — contexto, escopo e tecnologias de cada projeto, com links para demo ou repositório
+- **Animações e rolagem suave** — transições com Motion e Lenis, respeitando a leitura do conteúdo
+- **SEO básico** — sitemap gerado pela própria aplicação (`/sitemap.xml`)
+- **Deploy contínuo** — publicação na Cloudflare Workers
 
 ## Stack
 
-- React + TypeScript
-- TanStack Start / Vite
-- Tailwind CSS + Radix UI (shadcn/ui)
-- Deploy na Cloudflare Workers
+| Camada | Tecnologias |
+| --- | --- |
+| Framework | React 19, TypeScript, TanStack Start, TanStack Router |
+| Build | Vite |
+| Interface | Tailwind CSS 4, Radix UI (shadcn/ui), Lucide |
+| Animação | Motion, Lenis |
+| Qualidade | ESLint, Prettier |
+| Deploy | Cloudflare Workers |
 
-## Rodar local
+## Estrutura do projeto
+
+```text
+src/
+├── components/
+│   ├── sections/      # Seções da página (Hero, Sobre, Stack, Projetos, Jornada, Contato)
+│   ├── ui/            # Componentes de interface reutilizáveis (shadcn/ui)
+│   └── PortfolioHeader.tsx
+├── content/
+│   └── portfolio.ts   # Todo o conteúdo do site, em PT e EN
+├── routes/            # Rotas da aplicação (TanStack Router)
+├── hooks/             # Hooks compartilhados
+├── lib/               # Utilitários
+└── styles.css         # Estilos globais e tokens de design
+```
+
+## Como executar localmente
+
+### Pré-requisitos
+
+- [Node.js](https://nodejs.org/) 20 ou superior
+- npm
+
+### Passo a passo
 
 ```bash
+# 1. Clone o repositório
+git clone https://github.com/CarlosHenriqr/Portifolio-Carlos.git
+cd Portifolio-Carlos
+
+# 2. Instale as dependências
 npm install
+
+# 3. Inicie o servidor de desenvolvimento
 npm run dev
 ```
 
-## Scripts
+A aplicação ficará disponível no endereço exibido no terminal (por padrão, `http://localhost:5173`).
 
-| Comando | O que faz |
+## Scripts disponíveis
+
+| Comando | Descrição |
 | --- | --- |
-| `npm run dev` | Servidor de desenvolvimento |
-| `npm run build` | Build de produção |
-| `npm run preview` | Pré-visualiza o build |
-| `npm run lint` | ESLint |
-| `npm run format` | Prettier |
+| `npm run dev` | Inicia o servidor de desenvolvimento |
+| `npm run build` | Gera o build de produção |
+| `npm run build:dev` | Gera o build em modo de desenvolvimento |
+| `npm run preview` | Pré-visualiza o build de produção localmente |
+| `npm run lint` | Executa o ESLint em todo o projeto |
+| `npm run format` | Formata o código com o Prettier |
 
-## Sobre mim
+## Projetos em destaque
 
-Desenvolvedor júnior na Essentia Group, trabalhando com PHP e JavaScript/TypeScript. Formado em Análise e Desenvolvimento de Sistemas pelo SENAC, com passagem como estagiário na Intelbras. Atualmente estudando agentes de IA, skills e plugins.
+| Projeto | Descrição | Links |
+| --- | --- | --- |
+| **Taskio** | Plataforma que conecta freelancers e empresas, com vagas, candidaturas, matching e avaliações (React, TypeScript, Node.js, Prisma, PostgreSQL) | [Demo](https://task-io-7d3.pages.dev/) · [Front-end](https://github.com/CarlosHenriqr/Taskio-Front) · [API](https://github.com/CarlosHenriqr/Taskio-API) |
+| **CORA ERP** | Sistema de gestão para micro e pequenas empresas — vendas, estoque, clientes e financeiro (Next.js, NestJS, Prisma, PostgreSQL) | [Site](https://www.techcora.com.br/) · [Repositório](https://github.com/CarlosHenriqr/CORA-ERP) |
+| **Aura Weather** | API REST de clima integrada à OpenWeatherMap, com cidades favoritas, alertas e autenticação JWT (Node.js, Express, Prisma, PostgreSQL) | [Repositório](https://github.com/CarlosHenriqr/Aura-Weather) |
+| **Gestão de Ativos** | Plataforma interna de controle de patrimônio, com responsáveis, centro de custo, fotos e exportação em CSV (PHP, MySQL) | Repositório privado |
+| **cstack** | Plugin de agente de código para Codex e Claude Code, com playbooks de investigação, arquitetura e ciclo de PR | Repositório privado |
 
-Outros projetos: [CORA-ERP](https://github.com/CarlosHenriqr/CORA-ERP) · [TaskIO](https://github.com/CarlosHenriqr/Taskio-Front) · [ContainerLab](https://github.com/CarlosHenriqr/containerlab)
+## Sobre o autor
+
+Desenvolvedor júnior na **Essentia Group**, trabalhando com PHP e JavaScript/TypeScript. Formado em Análise e Desenvolvimento de Sistemas pelo SENAC, com passagem como estagiário na Intelbras. Atualmente estudo agentes de IA, skills e plugins — área em que desenvolvo o cstack, meu próprio plugin de agente de código.
+
+- GitHub: [@CarlosHenriqr](https://github.com/CarlosHenriqr)
+- Localização: Palhoça, SC, Brasil
+- Idiomas: português (nativo) e inglês (C1)

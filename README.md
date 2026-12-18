@@ -2,7 +2,7 @@
 
 Site pessoal e portfólio profissional de **Carlos Henrique Ramos**, desenvolvedor júnior na Essentia Group. O projeto apresenta trajetória, tecnologias e projetos selecionados, com conteúdo em português e inglês.
 
-🌐 **Acesse:** [carlosdev.carloshenriqueramos41.workers.dev](https://carlosdev.carloshenriqueramos41.workers.dev/)
+🌐 **Acesse:** [https://carloshenriqr-portifolio-carlos.carloshenriqueramos41.workers.dev/](https://carloshenriqr-portifolio-carlos.carloshenriqueramos41.workers.dev/)
 
 ## Sobre o projeto
 

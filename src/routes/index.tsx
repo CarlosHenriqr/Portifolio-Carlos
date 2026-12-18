@@ -17,13 +17,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Full-stack developer building internal systems, REST APIs and web solutions with Java, Spring Boot, Node.js, TypeScript and React.",
+          "Full-Stack developer at Essentia Group working with PHP and JavaScript/TypeScript. Studying AI agents, skills and plugins; creator of cstack for Codex and Claude Code.",
       },
-      { property: "og:title", content: "Carlos Henrique Ramos — Full-Stack Developer" },
+      { property: "og:title", content: "Carlos Henrique Ramos — Junior Developer" },
       {
         property: "og:description",
         content:
-          "Internal systems, REST APIs and scalable web products built across Java, Node.js, TypeScript and React.",
+          "Junior developer at Essentia Group working with PHP and JavaScript/TypeScript. Creator of cstack for Codex and Claude Code.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

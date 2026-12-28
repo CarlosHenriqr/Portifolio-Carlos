@@ -178,6 +178,12 @@
       239px 211px,
       307px 263px;
     mask-image: linear-gradient(to bottom, black 0, black 23rem, transparent 64rem);
+    transition: opacity 1.2s ease;
+  }
+
+  /* The animated field replaces the static one once it is running. */
+  &:has([data-galaxy])::before {
+    opacity: 0;
   }
 
   /* Fine grain keeps the dark gradients from feeling digitally flat. */

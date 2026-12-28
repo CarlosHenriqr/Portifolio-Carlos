@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion, useMotionValueEvent, useScroll, useSpring } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { SiteBackground } from "@/components/background/SiteBackground";
 import { PortfolioHeader } from "@/components/PortfolioHeader";
 import { portfolioContent, type Language } from "@/content/portfolio";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -69,6 +70,7 @@ function Index() {
 
   return (
     <div className="portfolio-shell min-h-screen">
+      <SiteBackground />
       <ScrollProgress />
 
       <PortfolioHeader

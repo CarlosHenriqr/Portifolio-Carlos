@@ -247,7 +247,7 @@ export const portfolioContent = {
     contactTitle: "Contact",
     contactHeading: ["Have a problem to", "solve?"],
     contactDescription:
-      "I am open to discussing development opportunities and projects where APIs, data and thoughtful implementation can make a difference.",
+      "I am open to development opportunities and projects involving APIs, integrations and AI agents. Send me a message.",
     sendEmail: "Send email",
   },
   pt: {
@@ -371,7 +371,7 @@ export const portfolioContent = {
     contactTitle: "Contato",
     contactHeading: ["Tem um problema para", "resolver?"],
     contactDescription:
-      "Estou aberto a conversar sobre oportunidades de desenvolvimento e projetos em que APIs, dados e uma implementação cuidadosa façam diferença.",
+      "Estou aberto a oportunidades de desenvolvimento e a projetos com APIs, integrações e agentes de IA. Me mande uma mensagem.",
     sendEmail: "Enviar e-mail",
   },
 } satisfies Record<Language, PortfolioCopy>;

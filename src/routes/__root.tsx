@@ -1,6 +1,8 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactLenis } from "lenis/react";
-import { useReducedMotion } from "motion/react";
+import { MotionConfig, useReducedMotion } from "motion/react";
+import { SiteLayout } from "@/components/SiteLayout";
+import { INTRO_SCRIPT } from "@/lib/intro";
 import {
   Outlet,
   Link,
@@ -8,12 +10,12 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  ScriptOnce,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import "lenis/dist/lenis.css";
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
@@ -40,9 +42,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -110,11 +109,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body>
+        <ScriptOnce>{INTRO_SCRIPT}</ScriptOnce>
         {children}
         <Scripts />
       </body>
@@ -135,13 +135,18 @@ function RootComponent() {
         easing: (time) => 1 - Math.pow(1 - time, 4),
         smoothWheel: !reducedMotion,
         syncTouch: false,
+        stopInertiaOnNavigate: true,
         wheelMultiplier: 0.86,
         anchors: reducedMotion ? false : { duration: 0.9 },
       }}
     >
       <QueryClientProvider client={queryClient}>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-        <Outlet />
+        <MotionConfig reducedMotion="user">
+          <SiteLayout>
+            <Outlet />
+          </SiteLayout>
+        </MotionConfig>
       </QueryClientProvider>
     </ReactLenis>
   );

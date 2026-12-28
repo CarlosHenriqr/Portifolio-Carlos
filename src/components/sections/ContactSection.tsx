@@ -1,4 +1,5 @@
 import { Github, Linkedin, Mail, Phone } from "lucide-react";
+import { MetalLink } from "@/components/MetalLink";
 import { Reveal } from "@/components/Reveal";
 import { contactLinks } from "@/content/portfolio";
 import { SectionLabel } from "./SectionLabel";
@@ -7,10 +8,7 @@ import type { PortfolioCopy } from "@/content/portfolio";
 export function ContactSection({
   copy,
 }: {
-  copy: Pick<
-    PortfolioCopy,
-    "contactTitle" | "contactHeading" | "contactDescription" | "sendEmail" 
-  >;
+  copy: Pick<PortfolioCopy, "contactTitle" | "contactHeading" | "contactDescription" | "sendEmail">;
 }) {
   return (
     <section id="contato" className="scroll-mt-24 py-16">
@@ -21,12 +19,9 @@ export function ContactSection({
         </h3>
         <p className="mt-6 max-w-xl text-muted-foreground">{copy.contactDescription}</p>
         <div className="mt-9 flex flex-wrap gap-3">
-          <a
-            href={contactLinks.email}
-            className="inline-flex items-center gap-2 rounded-sm bg-ember px-6 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
-          >
+          <MetalLink href={contactLinks.email}>
             <Mail className="h-4 w-4" /> {copy.sendEmail}
-          </a>
+          </MetalLink>
           <a
             href={contactLinks.github}
             target="_blank"

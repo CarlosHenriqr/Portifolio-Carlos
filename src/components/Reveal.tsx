@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { ReactNode } from "react";
 
 type RevealProps = {
@@ -9,11 +9,10 @@ type RevealProps = {
 };
 
 export function Reveal({ children, delay = 0, y = 24, className }: RevealProps) {
-  const reduced = useReducedMotion();
   return (
     <motion.div
       className={className}
-      initial={reduced ? { opacity: 0 } : { opacity: 0, y }}
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
@@ -45,12 +44,11 @@ export function StaggerItem({
   className,
   ...rest
 }: { children: ReactNode; className?: string } & Record<string, unknown>) {
-  const reduced = useReducedMotion();
   return (
     <motion.div
       className={className}
       variants={{
-        hidden: reduced ? { opacity: 0 } : { opacity: 0, y: 18 },
+        hidden: { opacity: 0, y: 18 },
         show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
       }}
       {...rest}

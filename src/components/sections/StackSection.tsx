@@ -1,4 +1,5 @@
 import { Stagger, StaggerItem } from "@/components/Reveal";
+import { TechIcon } from "@/components/TechIcon";
 import { stackGroups } from "@/content/portfolio";
 import { SectionLabel } from "./SectionLabel";
 import type { PortfolioCopy } from "@/content/portfolio";
@@ -13,13 +14,19 @@ export function StackSection({
       <SectionLabel n="03" title={copy.technologiesTitle} />
       <Stagger className="divide-y divide-border border-y border-border">
         {stackGroups.map(({ id, items }) => (
-          <StaggerItem key={id} className="grid gap-2 py-5 md:grid-cols-[12rem_1fr] md:gap-8">
-            <h3 className="text-sm leading-8 font-normal tracking-normal text-muted-foreground">
+          <StaggerItem key={id} className="grid gap-4 py-6 md:grid-cols-[12rem_1fr] md:gap-8">
+            <h3 className="flex items-center self-start text-sm leading-snug font-normal tracking-normal text-muted-foreground md:min-h-11">
               {copy.stackGroups[id]}
             </h3>
-            <ul className="flex flex-wrap gap-x-7 gap-y-2 font-display text-xl font-medium sm:text-2xl">
+            <ul className="flex flex-wrap gap-2.5">
               {items.map((item) => (
-                <li key={item}>{item}</li>
+                <li
+                  key={item}
+                  className="group tile inline-flex h-11 items-center gap-2.5 px-4 text-sm font-medium"
+                >
+                  <TechIcon name={item} />
+                  {item}
+                </li>
               ))}
             </ul>
           </StaggerItem>

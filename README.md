@@ -1,6 +1,6 @@
 # Portfólio — Carlos Henrique Ramos
 
-Site pessoal e portfólio profissional de **Carlos Henrique Ramos**, desenvolvedor júnior na Essentia Group. O projeto apresenta trajetória, tecnologias e projetos selecionados, com conteúdo em português e inglês.
+Site pessoal e portfólio profissional de **Carlos Henrique Ramos**, desenvolvedor full stack, atualmente na Essentia Group. O projeto apresenta trajetória, tecnologias e projetos selecionados, com conteúdo em português e inglês.
 
 🌐 **Acesse:** [https://carloshenriqr-portifolio-carlos.carloshenriqueramos41.workers.dev/](https://carloshenriqr-portifolio-carlos.carloshenriqueramos41.workers.dev/)
 
@@ -11,9 +11,9 @@ Este repositório contém o código-fonte do meu portfólio: uma aplicação web
 ### Funcionalidades
 
 - **Conteúdo bilíngue** — alternância entre português e inglês, com todo o texto centralizado em `src/content/portfolio.ts`
-- **Seções completas** — sobre, stack, projetos, jornada profissional e contato
-- **Projetos em destaque** — contexto, escopo e tecnologias de cada projeto, com links para demo ou repositório
-- **Animações e rolagem suave** — transições com Motion e Lenis, respeitando a leitura do conteúdo
+- **Seções completas** — projetos, sobre, tecnologias, experiência e contato
+- **Página para cada projeto** — contexto, desafio, decisão técnica e tecnologias, com links para demo ou repositório
+- **Animações e rolagem suave** — Motion, Lenis e metal-fx, respeitando a preferência por movimento reduzido
 - **SEO básico** — sitemap gerado pela própria aplicação (`/sitemap.xml`)
 - **Deploy contínuo** — publicação na Cloudflare Workers
 
@@ -24,7 +24,7 @@ Este repositório contém o código-fonte do meu portfólio: uma aplicação web
 | Framework | React 19, TypeScript, TanStack Start, TanStack Router |
 | Build | Vite |
 | Interface | Tailwind CSS 4, Radix UI (shadcn/ui), Lucide |
-| Animação | Motion, Lenis |
+| Animação | Motion, Lenis, metal-fx, Galaxy (React Bits) |
 | Qualidade | ESLint, Prettier |
 | Deploy | Cloudflare Workers |
 
@@ -48,7 +48,7 @@ src/
 
 ### Pré-requisitos
 
-- [Node.js](https://nodejs.org/) 20 ou superior
+- [Node.js](https://nodejs.org/) 22.12 ou superior
 - npm
 
 ### Passo a passo
@@ -65,7 +65,7 @@ npm install
 npm run dev
 ```
 
-A aplicação ficará disponível no endereço exibido no terminal (por padrão, `http://localhost:5173`).
+A aplicação ficará disponível no endereço exibido no terminal (por padrão, `http://localhost:8080`).
 
 ## Scripts disponíveis
 
@@ -90,8 +90,8 @@ A aplicação ficará disponível no endereço exibido no terminal (por padrão,
 
 ## Sobre o autor
 
-Desenvolvedor júnior na **Essentia Group**, trabalhando com PHP e JavaScript/TypeScript. Formado em Análise e Desenvolvimento de Sistemas pelo SENAC, com passagem como estagiário na Intelbras. Atualmente estudo agentes de IA, skills e plugins — área em que desenvolvo o cstack, meu próprio plugin de agente de código.
+Desenvolvedor full stack, atualmente na **Essentia Group**, trabalhando com PHP e JavaScript/TypeScript. Formado em Análise e Desenvolvimento de Sistemas pelo SENAC, com passagem como estagiário na Intelbras. Atualmente estudo agentes de IA, skills e plugins — área em que desenvolvo o cstack, meu próprio plugin de agente de código.
 
 - GitHub: [@CarlosHenriqr](https://github.com/CarlosHenriqr)
-- Localização: Palhoça, SC, Brasil
+- Localização: Florianópolis, SC, Brasil
 - Idiomas: português (nativo) e inglês (C1)

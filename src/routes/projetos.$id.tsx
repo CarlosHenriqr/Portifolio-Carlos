@@ -2,7 +2,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { MetalLink } from "@/components/MetalLink";
 import { Reveal } from "@/components/Reveal";
-import { portfolioContent, projects } from "@/content/portfolio";
+import { portfolioContent, projects, type PortfolioCopy } from "@/content/portfolio";
+import { projectImages } from "@/content/project-images";
 import { useLanguage } from "@/lib/language";
 import { pageMeta } from "@/lib/seo";
 
@@ -26,7 +27,8 @@ function ProjectPage() {
   const { index } = Route.useLoaderData();
   const { copy } = useLanguage();
   const { id, tags, href } = projects[index];
-  const project = copy.projects[id];
+  const project: PortfolioCopy["projects"][typeof id] = copy.projects[id];
+  const image = projectImages[id];
   const next = projects[(index + 1) % projects.length];
 
   return (
@@ -55,6 +57,18 @@ function ProjectPage() {
           )}
         </div>
       </Reveal>
+
+      {image && (
+        <Reveal className="mt-16">
+          {/* Phones show a readable part of the screen instead of shrinking all of it. */}
+          <img
+            {...image}
+            alt={project.imageAlt ?? ""}
+            decoding="async"
+            className="w-full rounded-lg border border-border object-cover max-sm:aspect-4/3 max-sm:object-[42%_0]"
+          />
+        </Reveal>
+      )}
 
       <Reveal className="mt-20 grid gap-12 border-t border-border pt-12 md:grid-cols-2 md:gap-16">
         <section>

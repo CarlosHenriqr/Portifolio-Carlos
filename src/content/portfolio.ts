@@ -7,7 +7,9 @@ type ProjectCopy = {
   context: string;
   challenge: string;
   decision: string;
+  imageAlt?: string;
 };
+
 type JourneyCopy = {
   period: string;
   company: string;
@@ -23,10 +25,12 @@ export const stackGroups = [
   { id: "languages", items: ["PHP", "TypeScript", "JavaScript", "SQL"] },
   { id: "backend", items: ["Node.js", "NestJS", "Express", "Prisma", "REST APIs"] },
   { id: "frontend", items: ["React", "Next.js", "Tailwind CSS", "TanStack Query"] },
-  { id: "data", items: ["PostgreSQL", "MySQL", "Supabase", "SQLite", "Firebase"] },
+  { id: "data", items: ["PostgreSQL", "MySQL", "Supabase"] },
   { id: "ai", items: ["AI Agents", "Skills & Plugins", "Agent Orchestration"] },
   { id: "tooling", items: ["Docker", "Git / GitHub", "CI/CD", "Cloudflare"] },
 ] as const;
+
+export type Technology = (typeof stackGroups)[number]["items"][number];
 
 export const projects = [
   {
@@ -202,6 +206,8 @@ export const portfolioContent = {
       taskio: {
         name: "Taskio",
         type: "Freelance platform · Final-year project",
+        imageAlt:
+          "Taskio job search: open jobs with budget, required skills and how well each one matches the freelancer.",
         summary:
           "A platform connecting freelancers and companies, with job posts, applications, matching, reviews and plans.",
         context:
@@ -355,6 +361,8 @@ export const portfolioContent = {
       taskio: {
         name: "Taskio",
         type: "Plataforma freelancer · Projeto de TCC",
+        imageAlt:
+          "Busca de projetos do Taskio: vagas abertas com orçamento, habilidades exigidas e a compatibilidade de cada uma com o freelancer.",
         summary:
           "Plataforma que conecta freelancers e empresas, com vagas, candidaturas, matching, avaliações e planos.",
         context:

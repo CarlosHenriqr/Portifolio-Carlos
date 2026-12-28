@@ -109,7 +109,8 @@ export type PortfolioCopy = {
   photoAlt: string;
   facts: readonly Fact[];
   aboutTitle: string;
-  aboutParagraphs: readonly [string, string];
+  aboutLead: string;
+  aboutParagraphs: readonly string[];
   personalFacts: readonly Fact[];
   technologiesTitle: string;
   projectsTitle: string;
@@ -154,14 +155,16 @@ export const portfolioContent = {
       ["Now", "Essentia Group · cstack"],
     ],
     aboutTitle: "About me",
+    aboutLead:
+      "I have worked in technology since 2024. I started in IT support, looking after the systems of three clinics, moved to back-end development at Intelbras, and today I maintain and evolve e-commerce systems at Essentia Group.",
     aboutParagraphs: [
-      "I am a junior developer at Essentia Group, working with PHP and JavaScript/TypeScript. I contribute to the development and maintenance of e-commerce platforms.",
-      "Alongside my work, I am studying AI agents, skills and plugins. cstack is my own plugin for Codex and Claude Code, and a featured project in this portfolio.",
+      "Outside work, I study AI engineering and apply it in my own projects, with agents, skills and orchestration.",
+      "Born and raised in Florianópolis, in southern Brazil, I am fun to be around and ambitious about what I build.",
     ],
     personalFacts: [
-      ["Name", "Carlos Henrique Ramos"],
-      ["Location", "Palhoça, SC, Brazil"],
-      ["Languages", "Portuguese · English C1"],
+      ["Education", "Systems Analysis and Development, SENAC"],
+      ["Languages", "Portuguese and English (C1)"],
+      ["Based in", "Florianópolis, SC, Brazil"],
     ],
     technologiesTitle: "Technologies",
     projectsTitle: "Projects",
@@ -288,14 +291,16 @@ export const portfolioContent = {
       ["Agora", "Essentia Group · cstack"],
     ],
     aboutTitle: "Sobre mim",
+    aboutLead:
+      "Trabalho com tecnologia desde 2024. Comecei no suporte de TI, cuidando dos sistemas de três clínicas, passei pelo desenvolvimento back-end na Intelbras e hoje mantenho e evoluo sistemas de e-commerce na Essentia Group.",
     aboutParagraphs: [
-      "Sou desenvolvedor júnior na Essentia Group, trabalhando com PHP e JavaScript/TypeScript. Contribuo para o desenvolvimento e a manutenção de plataformas de e-commerce.",
-      "Paralelamente, estudo agentes de IA, skills e plugins. O cstack é meu plugin para Codex e Claude Code e um dos projetos em destaque neste portfólio.",
+      "Fora do trabalho, estudo engenharia de IA e aplico nos meus próprios projetos, com agentes, skills e orquestração.",
+      "Nascido e criado em Florianópolis, sou divertido no dia a dia e ambicioso com o que construo.",
     ],
     personalFacts: [
-      ["Nome", "Carlos Henrique Ramos"],
-      ["Local", "Palhoça, SC, Brasil"],
-      ["Idiomas", "Português · Inglês C1"],
+      ["Formação", "Análise e Desenvolvimento de Sistemas, SENAC"],
+      ["Idiomas", "Português e inglês (C1)"],
+      ["Onde moro", "Florianópolis, SC, Brasil"],
     ],
     technologiesTitle: "Tecnologias",
     projectsTitle: "Projetos",

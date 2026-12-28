@@ -8,7 +8,12 @@ type ProjectCopy = {
   challenge: string;
   decision: string;
 };
-type JourneyCopy = { period: string; company: string; role: string; description: string };
+type JourneyCopy = {
+  period: string;
+  company: string;
+  role: string;
+  highlights: readonly string[];
+};
 
 export const journeyIds = ["essentiaGroup", "intelbras", "icamed"] as const;
 
@@ -112,6 +117,7 @@ export type PortfolioCopy = {
   allRepositories: string;
   projects: Record<ProjectId, ProjectCopy>;
   journeyTitle: string;
+  brazil: string;
   journey: Record<(typeof journeyIds)[number], JourneyCopy>;
   contactTitle: string;
   contactHeading: readonly [string, string];
@@ -173,30 +179,8 @@ export const portfolioContent = {
     allProjects: "All projects",
     nextProject: "Next project",
     allRepositories: "View all repositories",
-    journeyTitle: "Journey",
-    journey: {
-      essentiaGroup: {
-        period: "Set 2026 — Present",
-        company: "Essentia Group",
-        role: "Junior Back-End Development · Digital",
-        description:
-          "I support and enhance B2B and B2C e-commerce platforms, helping maintain system stability and drive continuous improvement.",
-      },
-      intelbras: {
-        period: "Mar 2025 — Jul 2026",
-        company: "Intelbras",
-        role: "Back-End Development Intern · SVA",
-        description:
-          "Internal applications, SQL-based data flows and corporate integrations. Led the concept and planning of FLASCAL, an Innovation and Knowledge Management Hub.",
-      },
-      icamed: {
-        period: "Jan — Dec 2024",
-        company: "ICAMED Clinic",
-        role: "IT Technical Support Intern",
-        description:
-          "Technical support for healthcare clinics, diagnosing software, hardware, operating system and connectivity issues.",
-      },
-    },
+    journeyTitle: "Experience",
+    brazil: "Brazil",
     contactTitle: "Contact",
     contactHeading: ["Have a problem to", "solve?"],
     contactDescription:
@@ -263,6 +247,37 @@ export const portfolioContent = {
           "Derive companyId from authenticated identity, apply action-level RBAC, change stock only through auditable movements, and complete each sale in one idempotent transaction.",
       },
     },
+    journey: {
+      essentiaGroup: {
+        period: "Sep 2026 — Present",
+        company: "Essentia Group",
+        role: "Junior Back-End Developer · Digital",
+        highlights: [
+          "I improve existing payment gateway integrations for credit card, boleto and Pix.",
+          "I provide production support for the microservices behind online sales.",
+          "I maintain the ERP integrations, using PHP and JavaScript/TypeScript.",
+        ],
+      },
+      intelbras: {
+        period: "Mar 2025 — Jul 2026",
+        company: "Intelbras",
+        role: "Back-End Development Intern · SVA",
+        highlights: [
+          "Worked from the ground up on the creation and implementation of a hub where sales executives put together commercial proposals for large companies, banks and the Brazilian government.",
+          "Led the concept and planning of FLASCAL, a knowledge hub designed to modernize training for new employees.",
+          "Developed SQL data flows and integrations between internal applications.",
+        ],
+      },
+      icamed: {
+        period: "Jan — Dec 2024",
+        company: "ICAMED Clinic",
+        role: "IT Technical Support Intern",
+        highlights: [
+          "Supported around 100 people across 3 clinics, from front desk staff to doctors.",
+          "Looked after the infrastructure and internal systems, solving software, hardware and network issues.",
+        ],
+      },
+    },
   },
   pt: {
     nav: {
@@ -317,30 +332,8 @@ export const portfolioContent = {
     allProjects: "Todos os projetos",
     nextProject: "Próximo projeto",
     allRepositories: "Ver todos os repositórios",
-    journeyTitle: "Jornada",
-    journey: {
-      essentiaGroup: {
-        period: "Set 2026 — Atual",
-        company: "Essentia Group",
-        role: "Desenvolvedor Back-End Júnior · Digital",
-        description:
-          "Atuo na sustentação e evolução de plataformas de e-commerce B2B e B2C, contribuindo para a estabilidade e melhoria contínua dos projetos.",
-      },
-      intelbras: {
-        period: "Mar 2025 — Jul 2026",
-        company: "Intelbras",
-        role: "Estagiário de Desenvolvimento Back-End · SVA",
-        description:
-          "Aplicações internas, fluxos de dados em SQL e integrações corporativas. Liderança na concepção e no planejamento do FLASCAL, Hub de Inovação e Gestão do Conhecimento.",
-      },
-      icamed: {
-        period: "Jan — Dez 2024",
-        company: "Clínica ICAMED",
-        role: "Estagiário de Suporte Técnico em TI",
-        description:
-          "Suporte técnico em clínicas de saúde, diagnosticando problemas de software, hardware, sistemas operacionais e conectividade.",
-      },
-    },
+    journeyTitle: "Experiência",
+    brazil: "Brasil",
     contactTitle: "Contato",
     contactHeading: ["Tem um problema para", "resolver?"],
     contactDescription:
@@ -405,6 +398,37 @@ export const portfolioContent = {
           "Isolar os dados de cada empresa e evitar divergências entre estoque e financeiro.",
         decision:
           "Obter companyId da identidade autenticada, aplicar RBAC por ação, alterar estoque apenas por movimentações auditáveis e concluir cada venda em uma transação idempotente.",
+      },
+    },
+    journey: {
+      essentiaGroup: {
+        period: "Set 2026 — Atual",
+        company: "Essentia Group",
+        role: "Desenvolvedor Back-End Júnior · Digital",
+        highlights: [
+          "Evoluo as integrações existentes com gateways de pagamento de cartão, boleto e Pix.",
+          "Dou sustentação aos microsserviços por trás das vendas online.",
+          "Mantenho as integrações com o ERP, usando PHP e JavaScript/TypeScript.",
+        ],
+      },
+      intelbras: {
+        period: "Mar 2025 — Jul 2026",
+        company: "Intelbras",
+        role: "Estagiário de Desenvolvimento Back-End · SVA",
+        highlights: [
+          "Trabalhei desde o zero na criação e implementação de um hub em que executivos de vendas montavam propostas comerciais para grandes empresas, bancos e o governo brasileiro.",
+          "Liderei a concepção e o planejamento do FLASCAL, um hub de conhecimento pensado para modernizar o treinamento de novos funcionários.",
+          "Desenvolvi fluxos de dados em SQL e integrações entre aplicações internas.",
+        ],
+      },
+      icamed: {
+        period: "Jan — Dez 2024",
+        company: "Clínica ICAMED",
+        role: "Estagiário de Suporte Técnico em TI",
+        highlights: [
+          "Dei suporte a cerca de 100 pessoas em 3 clínicas, de atendentes a médicos.",
+          "Cuidei da infraestrutura e dos sistemas internos, resolvendo problemas de software, hardware e rede.",
+        ],
       },
     },
   },

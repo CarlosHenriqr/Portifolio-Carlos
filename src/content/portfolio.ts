@@ -3,15 +3,16 @@ export type Language = "en" | "pt";
 type ProjectCopy = {
   name: string;
   type: string;
+  summary: string;
   context: string;
   challenge: string;
   decision: string;
 };
-export const navIds = ["sobre", "stack", "projetos", "jornada", "contato"] as const;
-
 type JourneyCopy = { period: string; company: string; role: string; description: string };
 
 export const journeyIds = ["essentiaGroup", "intelbras", "icamed"] as const;
+
+export const navIds = ["projetos", "sobre", "stack", "jornada", "contato"] as const;
 
 export const stack = [
   "PHP",
@@ -90,21 +91,15 @@ export const projects = [
   },
 ] as const satisfies readonly { id: string; tags: readonly string[]; href?: string }[];
 
+export type ProjectId = (typeof projects)[number]["id"];
+
+/** Shown on the home page, the first one as the lead. */
+export const featuredProjects = ["cstack", "taskio", "cora-erp"] as const satisfies ProjectId[];
+
 type Fact = readonly [label: string, value: string];
 
 export type PortfolioCopy = {
   nav: Record<(typeof navIds)[number], string>;
-  selectedWork: string;
-  projectsTitle: string;
-  projectsIntro: string;
-  challenge: string;
-  decision: string;
-  projectCaseLabel: string;
-  viewProject: string;
-  previousProject: string;
-  nextProject: string;
-  allRepositories: string;
-  projects: Record<(typeof projects)[number]["id"], ProjectCopy>;
   navigationLabel: string;
   languageLabel: string;
   heroEyebrow: string;
@@ -117,6 +112,17 @@ export type PortfolioCopy = {
   aboutParagraphs: readonly [string, string];
   personalFacts: readonly Fact[];
   technologiesTitle: string;
+  projectsTitle: string;
+  projectsIntro: string;
+  challenge: string;
+  decision: string;
+  privateProject: string;
+  viewProject: string;
+  readCase: string;
+  allProjects: string;
+  nextProject: string;
+  allRepositories: string;
+  projects: Record<ProjectId, ProjectCopy>;
   journeyTitle: string;
   journey: Record<(typeof journeyIds)[number], JourneyCopy>;
   contactTitle: string;
@@ -131,70 +137,8 @@ export const portfolioContent = {
       sobre: "About",
       stack: "Stack",
       projetos: "Projects",
-      jornada: "Journey",
+      jornada: "Experience",
       contato: "Contact",
-    },
-    selectedWork: "Selected work",
-    projectsTitle: "Projects",
-    projectsIntro:
-      "A selection of personal and professional work, including cstack, my plugin for Codex and Claude Code.",
-    challenge: "Challenge",
-    decision: "Technical decision",
-    projectCaseLabel: "Personal project",
-    viewProject: "View project",
-    previousProject: "Previous project",
-    nextProject: "Next project",
-    allRepositories: "View all repositories",
-    projects: {
-      cstack: {
-        name: "cstack",
-        type: "Coding agent plugin · v0.15.6 · Private repository",
-        context:
-          "The private my-skills repository packages my coding workflow into 25 skills, installable on Codex and Claude Code. Its orchestrator routes each session to a playbook for investigation, design, implementation, review, cleanup or Jira delivery. It also includes delegated agents, role-based model configuration and invariant checks.",
-        challenge:
-          "After each upgrade, the SessionStart hook needs approval again. If routing is silently lost, another plugin may take over or the session may continue without cstack.",
-        decision:
-          "Make routing visible in the first response. Define 1.0 around a reliable install, configuration, routing, delegation and upgrade flow across both hosts, with the catalog frozen during RC.",
-      },
-      taskio: {
-        name: "Taskio",
-        type: "Freelance platform · TCC project",
-        context:
-          "A platform connecting freelancers and companies through job posts, applications, matching, notifications, reviews and plans. I built the front end and back end in separate repositories, with access and refresh tokens, email password recovery and avatar storage.",
-        challenge:
-          "Paid plans must not distort the technical evaluation used to match candidates and jobs.",
-        decision:
-          "Keep matchScore purely technical; apply plan boosts only to rankScore for ordering and highlighting. Add an application cooldown after cancellation or rejection.",
-      },
-      "asset-management": {
-        name: "Asset Management System",
-        type: "Asset management · Web system",
-        context:
-          "A PHP and MySQL system replacing loose spreadsheets with asset records, assigned owners and cost centers. Includes session login, full CRUD, search with pagination, CSV export and asset photos.",
-        challenge:
-          "Validate photo uploads by their real file type, enforce size limits and prevent orphaned files when an asset is deleted.",
-        decision:
-          "Build without a framework using Controllers, Repositories, Services and Support layers, including Router, Auth, Session and CSRF protection. Detect MIME from file contents, generate random filenames and delete photos with their asset.",
-      },
-      "aura-weather": {
-        name: "Aura Weather",
-        type: "Weather dashboard · REST API",
-        context:
-          "Backend API for current conditions, five-day and hourly forecasts, weather details such as sunrise and pressure, city alerts, favorites with weather for all saved cities, and account authentication. Integrated with OpenWeatherMap.",
-        challenge: "Protect accounts and validate untrusted inputs in a public API.",
-        decision:
-          "Use 15-minute access tokens and seven-day refresh tokens, bcrypt, Zod, input sanitization, Helmet and rate limits on login and registration. Separate controllers, services and repositories.",
-      },
-      "cora-erp": {
-        name: "CORA ERP",
-        type: "Multi-tenant ERP · In development",
-        context:
-          "ERP for micro and small businesses, initially specialized for beverage shops. Implemented modules include authentication and permissions, customers, suppliers, catalog, auditable inventory, transactional POS, finance, cash register, reports, and a clinic package with scheduling and provider payouts. The project is in development and validation, including real-client pilots. Automated billing, fiscal and payment integrations, MFA and multiple branches remain in development.",
-        challenge:
-          "Keep each company's data isolated and prevent inventory and financial records from diverging.",
-        decision:
-          "Derive companyId from authenticated identity, apply action-level RBAC, change stock only through auditable movements, and complete each sale in one idempotent transaction.",
-      },
     },
     navigationLabel: "Main navigation",
     languageLabel: "Mudar idioma para português",
@@ -220,6 +164,17 @@ export const portfolioContent = {
       ["Languages", "Portuguese · English C1"],
     ],
     technologiesTitle: "Technologies",
+    projectsTitle: "Projects",
+    projectsIntro:
+      "Web systems, APIs and AI tools. For each one, I explain the challenge and the technical decision I made.",
+    challenge: "Challenge",
+    decision: "Technical decision",
+    privateProject: "The code for this project is not public.",
+    viewProject: "View project",
+    readCase: "Read the case",
+    allProjects: "All projects",
+    nextProject: "Next project",
+    allRepositories: "View all repositories",
     journeyTitle: "Journey",
     journey: {
       essentiaGroup: {
@@ -249,76 +204,75 @@ export const portfolioContent = {
     contactDescription:
       "I am open to development opportunities and projects involving APIs, integrations and AI agents. Send me a message.",
     sendEmail: "Send email",
+    projects: {
+      cstack: {
+        name: "cstack",
+        type: "Coding agent plugin · v0.15.6 · Private repository",
+        summary:
+          "My coding workflow packaged as 25 skills for Codex and Claude Code, with an orchestrator that routes each session to the right playbook.",
+        context:
+          "The private my-skills repository packages my coding workflow into 25 skills, installable on Codex and Claude Code. Its orchestrator routes each session to a playbook for investigation, design, implementation, review, cleanup or Jira delivery. It also includes delegated agents, role-based model configuration and invariant checks.",
+        challenge:
+          "After each upgrade, the SessionStart hook needs approval again. If routing is silently lost, another plugin may take over or the session may continue without cstack.",
+        decision:
+          "Make routing visible in the first response. Define 1.0 around a reliable install, configuration, routing, delegation and upgrade flow across both hosts, with the catalog frozen during RC.",
+      },
+      taskio: {
+        name: "Taskio",
+        type: "Freelance platform · Final-year project",
+        summary:
+          "A platform connecting freelancers and companies, with job posts, applications, matching, reviews and plans.",
+        context:
+          "A platform connecting freelancers and companies through job posts, applications, matching, notifications, reviews and plans. I built the front end and back end in separate repositories, with access and refresh tokens, email password recovery and avatar storage.",
+        challenge:
+          "Paid plans must not distort the technical evaluation used to match candidates and jobs.",
+        decision:
+          "Keep matchScore purely technical; apply plan boosts only to rankScore for ordering and highlighting. Add an application cooldown after cancellation or rejection.",
+      },
+      "asset-management": {
+        name: "Asset Management System",
+        type: "Asset management · Web system",
+        summary:
+          "A PHP and MySQL system that replaces loose spreadsheets with asset records, owners and cost centers.",
+        context:
+          "A PHP and MySQL system replacing loose spreadsheets with asset records, assigned owners and cost centers. Includes session login, full CRUD, search with pagination, CSV export and asset photos.",
+        challenge:
+          "Validate photo uploads by their real file type, enforce size limits and prevent orphaned files when an asset is deleted.",
+        decision:
+          "Build without a framework using Controllers, Repositories, Services and Support layers, including Router, Auth, Session and CSRF protection. Detect MIME from file contents, generate random filenames and delete photos with their asset.",
+      },
+      "aura-weather": {
+        name: "Aura Weather",
+        type: "Weather dashboard · REST API",
+        summary:
+          "A REST API for current weather, forecasts, city alerts and favorites, integrated with OpenWeatherMap.",
+        context:
+          "Backend API for current conditions, five-day and hourly forecasts, weather details such as sunrise and pressure, city alerts, favorites with weather for all saved cities, and account authentication. Integrated with OpenWeatherMap.",
+        challenge: "Protect accounts and validate untrusted inputs in a public API.",
+        decision:
+          "Use 15-minute access tokens and seven-day refresh tokens, bcrypt, Zod, input sanitization, Helmet and rate limits on login and registration. Separate controllers, services and repositories.",
+      },
+      "cora-erp": {
+        name: "CORA ERP",
+        type: "Multi-tenant ERP · In development",
+        summary:
+          "An ERP for micro and small businesses covering inventory, point of sale, finance and reports, with isolated data per company.",
+        context:
+          "ERP for micro and small businesses, initially specialized for beverage shops. Implemented modules include authentication and permissions, customers, suppliers, catalog, auditable inventory, transactional POS, finance, cash register, reports, and a clinic package with scheduling and provider payouts. The project is in development and validation, including real-client pilots. Automated billing, fiscal and payment integrations, MFA and multiple branches remain in development.",
+        challenge:
+          "Keep each company's data isolated and prevent inventory and financial records from diverging.",
+        decision:
+          "Derive companyId from authenticated identity, apply action-level RBAC, change stock only through auditable movements, and complete each sale in one idempotent transaction.",
+      },
+    },
   },
   pt: {
     nav: {
       sobre: "Sobre",
       stack: "Stack",
       projetos: "Projetos",
-      jornada: "Jornada",
+      jornada: "Experiência",
       contato: "Contato",
-    },
-    selectedWork: "Trabalho selecionado",
-    projectsTitle: "Projetos",
-    projectsIntro:
-      "Uma seleção de projetos pessoais e profissionais, incluindo o cstack, meu plugin para Codex e Claude Code.",
-    challenge: "Desafio",
-    decision: "Decisão técnica",
-    projectCaseLabel: "Projeto autoral",
-    viewProject: "Ver projeto",
-    previousProject: "Projeto anterior",
-    nextProject: "Próximo projeto",
-    allRepositories: "Ver todos os repositórios",
-    projects: {
-      cstack: {
-        name: "cstack",
-        type: "Plugin de agente de código · v0.15.6 · Repositório privado",
-        context:
-          "O repositório privado my-skills empacota meu fluxo de trabalho em 25 skills instaláveis no Codex e no Claude Code. O orquestrador classifica cada sessão e encaminha a tarefa para um playbook de investigação, desenho, implementação, revisão, limpeza ou entrega no Jira. Também inclui agentes delegados, configuração de modelos por papel e checks de invariantes.",
-        challenge:
-          "Após cada atualização, o hook SessionStart precisa ser aprovado novamente. Se o roteamento se perder sem aviso, outro plugin pode assumir ou a sessão pode seguir sem o cstack.",
-        decision:
-          "Tornar o roteamento visível na primeira resposta. Definir a versão 1.0 pela confiabilidade do fluxo de instalação, configuração, roteamento, delegação e atualização nos dois hosts, congelando o catálogo durante a RC.",
-      },
-      taskio: {
-        name: "Taskio",
-        type: "Plataforma freelancer · Projeto de TCC",
-        context:
-          "Plataforma que conecta freelancers e empresas por meio de vagas, candidaturas, matching, notificações, avaliações e planos. Desenvolvi front-end e back-end em repositórios separados, com access e refresh tokens, recuperação de senha por e-mail e armazenamento de avatares.",
-        challenge:
-          "Os planos pagos não podem distorcer a avaliação técnica usada para combinar candidatos e vagas.",
-        decision:
-          "Manter o matchScore puramente técnico e aplicar o boost dos planos apenas no rankScore, usado para ordenação e destaque. Adicionar cooldown para novas candidaturas após cancelamento ou recusa.",
-      },
-      "asset-management": {
-        name: "Sistema de Gestão de Ativos",
-        type: "Gestão de patrimônio · Sistema web",
-        context:
-          "Sistema em PHP e MySQL que substitui planilhas soltas por registros de ativos, responsáveis e centros de custo. Inclui login por sessão, CRUD, busca paginada, exportação CSV e fotos dos ativos.",
-        challenge:
-          "Validar o tipo real das fotos, limitar o tamanho e evitar arquivos órfãos ao excluir um ativo.",
-        decision:
-          "Desenvolver sem framework, com camadas de Controllers, Repositories, Services e Support, incluindo Router, Auth, Session e proteção CSRF. Detectar MIME pelo conteúdo, gerar nomes aleatórios e excluir as fotos junto com o ativo.",
-      },
-      "aura-weather": {
-        name: "Aura Weather",
-        type: "Dashboard climático · API REST",
-        context:
-          "API backend para clima atual, previsão de cinco dias e por hora, detalhes como nascer do sol e pressão, alertas por cidade, favoritas com clima de todas de uma vez e autenticação. Integrada à OpenWeatherMap.",
-        challenge: "Proteger contas e validar entradas não confiáveis em uma API pública.",
-        decision:
-          "Usar access tokens de 15 minutos e refresh tokens de sete dias, bcrypt, Zod, sanitização de entradas, Helmet e rate limit em login e cadastro. Separar controllers, services e repositories.",
-      },
-      "cora-erp": {
-        name: "CORA ERP",
-        type: "ERP multiempresa · Em desenvolvimento",
-        context:
-          "ERP para micro e pequenas empresas, inicialmente especializado em adegas. Já implementei autenticação e permissões, clientes, fornecedores, catálogo, estoque auditável, PDV transacional, financeiro, caixa, relatórios e pacote para clínicas com agenda e repasses. O projeto segue em desenvolvimento e validação, incluindo pilotos com clientes reais. Cobrança automática, integrações fiscais e de pagamento, MFA e múltiplas filiais também seguem em desenvolvimento.",
-        challenge:
-          "Isolar os dados de cada empresa e evitar divergências entre estoque e financeiro.",
-        decision:
-          "Obter companyId da identidade autenticada, aplicar RBAC por ação, alterar estoque apenas por movimentações auditáveis e concluir cada venda em uma transação idempotente.",
-      },
     },
     navigationLabel: "Navegação principal",
     languageLabel: "Switch language to English",
@@ -344,6 +298,17 @@ export const portfolioContent = {
       ["Idiomas", "Português · Inglês C1"],
     ],
     technologiesTitle: "Tecnologias",
+    projectsTitle: "Projetos",
+    projectsIntro:
+      "Sistemas web, APIs e ferramentas de IA. Em cada um, conto o desafio e a decisão técnica que tomei.",
+    challenge: "Desafio",
+    decision: "Decisão técnica",
+    privateProject: "O código deste projeto não é público.",
+    viewProject: "Ver projeto",
+    readCase: "Ler o caso",
+    allProjects: "Todos os projetos",
+    nextProject: "Próximo projeto",
+    allRepositories: "Ver todos os repositórios",
     journeyTitle: "Jornada",
     journey: {
       essentiaGroup: {
@@ -373,6 +338,67 @@ export const portfolioContent = {
     contactDescription:
       "Estou aberto a oportunidades de desenvolvimento e a projetos com APIs, integrações e agentes de IA. Me mande uma mensagem.",
     sendEmail: "Enviar e-mail",
+    projects: {
+      cstack: {
+        name: "cstack",
+        type: "Plugin de agente de código · v0.15.6 · Repositório privado",
+        summary:
+          "Meu fluxo de trabalho empacotado em 25 skills para Codex e Claude Code, com um orquestrador que leva cada sessão ao playbook certo.",
+        context:
+          "O repositório privado my-skills empacota meu fluxo de trabalho em 25 skills instaláveis no Codex e no Claude Code. O orquestrador classifica cada sessão e encaminha a tarefa para um playbook de investigação, desenho, implementação, revisão, limpeza ou entrega no Jira. Também inclui agentes delegados, configuração de modelos por papel e checks de invariantes.",
+        challenge:
+          "Após cada atualização, o hook SessionStart precisa ser aprovado novamente. Se o roteamento se perder sem aviso, outro plugin pode assumir ou a sessão pode seguir sem o cstack.",
+        decision:
+          "Tornar o roteamento visível na primeira resposta. Definir a versão 1.0 pela confiabilidade do fluxo de instalação, configuração, roteamento, delegação e atualização nos dois hosts, congelando o catálogo durante a RC.",
+      },
+      taskio: {
+        name: "Taskio",
+        type: "Plataforma freelancer · Projeto de TCC",
+        summary:
+          "Plataforma que conecta freelancers e empresas, com vagas, candidaturas, matching, avaliações e planos.",
+        context:
+          "Plataforma que conecta freelancers e empresas por meio de vagas, candidaturas, matching, notificações, avaliações e planos. Desenvolvi front-end e back-end em repositórios separados, com access e refresh tokens, recuperação de senha por e-mail e armazenamento de avatares.",
+        challenge:
+          "Os planos pagos não podem distorcer a avaliação técnica usada para combinar candidatos e vagas.",
+        decision:
+          "Manter o matchScore puramente técnico e aplicar o boost dos planos apenas no rankScore, usado para ordenação e destaque. Adicionar cooldown para novas candidaturas após cancelamento ou recusa.",
+      },
+      "asset-management": {
+        name: "Sistema de Gestão de Ativos",
+        type: "Gestão de patrimônio · Sistema web",
+        summary:
+          "Sistema em PHP e MySQL que troca planilhas soltas por registros de ativos, responsáveis e centros de custo.",
+        context:
+          "Sistema em PHP e MySQL que substitui planilhas soltas por registros de ativos, responsáveis e centros de custo. Inclui login por sessão, CRUD, busca paginada, exportação CSV e fotos dos ativos.",
+        challenge:
+          "Validar o tipo real das fotos, limitar o tamanho e evitar arquivos órfãos ao excluir um ativo.",
+        decision:
+          "Desenvolver sem framework, com camadas de Controllers, Repositories, Services e Support, incluindo Router, Auth, Session e proteção CSRF. Detectar MIME pelo conteúdo, gerar nomes aleatórios e excluir as fotos junto com o ativo.",
+      },
+      "aura-weather": {
+        name: "Aura Weather",
+        type: "Dashboard climático · API REST",
+        summary:
+          "API REST de clima atual, previsões, alertas por cidade e favoritas, integrada à OpenWeatherMap.",
+        context:
+          "API backend para clima atual, previsão de cinco dias e por hora, detalhes como nascer do sol e pressão, alertas por cidade, favoritas com clima de todas de uma vez e autenticação. Integrada à OpenWeatherMap.",
+        challenge: "Proteger contas e validar entradas não confiáveis em uma API pública.",
+        decision:
+          "Usar access tokens de 15 minutos e refresh tokens de sete dias, bcrypt, Zod, sanitização de entradas, Helmet e rate limit em login e cadastro. Separar controllers, services e repositories.",
+      },
+      "cora-erp": {
+        name: "CORA ERP",
+        type: "ERP multiempresa · Em desenvolvimento",
+        summary:
+          "ERP para micro e pequenas empresas com estoque, PDV, financeiro e relatórios, e dados isolados por empresa.",
+        context:
+          "ERP para micro e pequenas empresas, inicialmente especializado em adegas. Já implementei autenticação e permissões, clientes, fornecedores, catálogo, estoque auditável, PDV transacional, financeiro, caixa, relatórios e pacote para clínicas com agenda e repasses. O projeto segue em desenvolvimento e validação, incluindo pilotos com clientes reais. Cobrança automática, integrações fiscais e de pagamento, MFA e múltiplas filiais também seguem em desenvolvimento.",
+        challenge:
+          "Isolar os dados de cada empresa e evitar divergências entre estoque e financeiro.",
+        decision:
+          "Obter companyId da identidade autenticada, aplicar RBAC por ação, alterar estoque apenas por movimentações auditáveis e concluir cada venda em uma transação idempotente.",
+      },
+    },
   },
 } satisfies Record<Language, PortfolioCopy>;
 

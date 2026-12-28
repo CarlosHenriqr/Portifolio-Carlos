@@ -206,6 +206,52 @@
   }
 }
 
+/*
+ * Card whose 1px border carries a slow travelling light. The light runs behind an
+ * opaque surface, so only the border shows it: no blur or mask, cheap at any size.
+ */
+@utility light-border {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  padding: 1px;
+  background: var(--color-border);
+
+  &::before {
+    content: "";
+    position: absolute;
+    width: 22rem;
+    height: 22rem;
+    background: radial-gradient(
+      circle closest-side,
+      var(--foreground),
+      color-mix(in oklab, var(--ember-soft) 60%, transparent) 45%,
+      transparent
+    );
+    offset-path: rect(0 100% 100% 0);
+    offset-rotate: 0deg;
+    animation: light-border 12s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::before {
+      display: none;
+    }
+  }
+}
+
+@utility light-border-surface {
+  position: relative;
+  border-radius: calc(0.5rem - 1px);
+  background: color-mix(in oklab, var(--surface) 75%, var(--background));
+}
+
+@keyframes light-border {
+  to {
+    offset-distance: 100%;
+  }
+}
+
 @utility tile {
   position: relative;
   border-radius: var(--radius);

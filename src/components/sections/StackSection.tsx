@@ -1,19 +1,27 @@
 import { Stagger, StaggerItem } from "@/components/Reveal";
-import { stack } from "@/content/portfolio";
+import { stackGroups } from "@/content/portfolio";
 import { SectionLabel } from "./SectionLabel";
 import type { PortfolioCopy } from "@/content/portfolio";
 
-export function StackSection({ copy }: { copy: Pick<PortfolioCopy, "technologiesTitle"> }) {
+export function StackSection({
+  copy,
+}: {
+  copy: Pick<PortfolioCopy, "technologiesTitle" | "stackGroups">;
+}) {
   return (
     <section id="stack" className="scroll-mt-24 py-16">
-      <SectionLabel n="02" title={copy.technologiesTitle} />
-      <Stagger className="flex flex-wrap gap-x-8 gap-y-4">
-        {stack.map((t) => (
-          <StaggerItem key={t}>
-            <span className="group inline-flex items-baseline gap-2 font-display text-xl font-medium sm:text-2xl">
-              <span className="h-1 w-1 rounded-full bg-ember" />
-              <span className="transition-colors group-hover:text-ember">{t}</span>
-            </span>
+      <SectionLabel n="03" title={copy.technologiesTitle} />
+      <Stagger className="divide-y divide-border border-y border-border">
+        {stackGroups.map(({ id, items }) => (
+          <StaggerItem key={id} className="grid gap-2 py-5 md:grid-cols-[12rem_1fr] md:gap-8">
+            <h3 className="text-sm leading-8 font-normal tracking-normal text-muted-foreground">
+              {copy.stackGroups[id]}
+            </h3>
+            <ul className="flex flex-wrap gap-x-7 gap-y-2 font-display text-xl font-medium sm:text-2xl">
+              {items.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </StaggerItem>
         ))}
       </Stagger>

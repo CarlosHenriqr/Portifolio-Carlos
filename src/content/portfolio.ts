@@ -14,28 +14,14 @@ export const journeyIds = ["essentiaGroup", "intelbras", "icamed"] as const;
 
 export const navIds = ["projetos", "sobre", "stack", "jornada", "contato"] as const;
 
-export const stack = [
-  "PHP",
-  "JavaScript",
-  "TypeScript",
-  "AI Agents",
-  "Codex Skills & Plugins",
-  "Claude Code",
-  "Java",
-  "Spring Boot",
-  "Node.js",
-  "Express",
-  "React",
-  "Next.js",
-  "PostgreSQL",
-  "MySQL",
-  "SQLite",
-  "Firebase",
-  "Docker",
-  "Git / GitHub",
-  "CI/CD",
-  "Cloud",
-];
+export const stackGroups = [
+  { id: "languages", items: ["PHP", "TypeScript", "JavaScript", "SQL"] },
+  { id: "backend", items: ["Node.js", "NestJS", "Express", "Prisma", "REST APIs"] },
+  { id: "frontend", items: ["React", "Next.js", "Tailwind CSS", "TanStack Query"] },
+  { id: "data", items: ["PostgreSQL", "MySQL", "Supabase", "SQLite", "Firebase"] },
+  { id: "ai", items: ["AI Agents", "Skills & Plugins", "Agent Orchestration"] },
+  { id: "tooling", items: ["Docker", "Git / GitHub", "CI/CD", "Cloudflare"] },
+] as const;
 
 export const projects = [
   {
@@ -113,6 +99,7 @@ export type PortfolioCopy = {
   aboutParagraphs: readonly string[];
   personalFacts: readonly Fact[];
   technologiesTitle: string;
+  stackGroups: Record<(typeof stackGroups)[number]["id"], string>;
   projectsTitle: string;
   projectsIntro: string;
   challenge: string;
@@ -167,6 +154,14 @@ export const portfolioContent = {
       ["Based in", "Florianópolis, SC, Brazil"],
     ],
     technologiesTitle: "Technologies",
+    stackGroups: {
+      languages: "Languages",
+      backend: "Back end",
+      frontend: "Front end",
+      data: "Databases",
+      ai: "AI Engineering",
+      tooling: "Infrastructure and tools",
+    },
     projectsTitle: "Projects",
     projectsIntro:
       "Web systems, APIs and AI tools. For each one, I explain the challenge and the technical decision I made.",
@@ -303,6 +298,14 @@ export const portfolioContent = {
       ["Onde moro", "Florianópolis, SC, Brasil"],
     ],
     technologiesTitle: "Tecnologias",
+    stackGroups: {
+      languages: "Linguagens",
+      backend: "Back-end",
+      frontend: "Front-end",
+      data: "Bancos de dados",
+      ai: "AI Engineering",
+      tooling: "Infraestrutura e ferramentas",
+    },
     projectsTitle: "Projetos",
     projectsIntro:
       "Sistemas web, APIs e ferramentas de IA. Em cada um, conto o desafio e a decisão técnica que tomei.",

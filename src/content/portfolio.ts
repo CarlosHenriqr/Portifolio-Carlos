@@ -104,10 +104,10 @@ export type PortfolioCopy = {
   languageLabel: string;
   heroEyebrow: string;
   heroDescription: string;
+  viewProjects: string;
   contactCta: string;
   photoAlt: string;
   facts: readonly Fact[];
-  viewProjects: string;
   aboutTitle: string;
   aboutParagraphs: readonly [string, string];
   personalFacts: readonly Fact[];
@@ -142,17 +142,17 @@ export const portfolioContent = {
     },
     navigationLabel: "Main navigation",
     languageLabel: "Mudar idioma para português",
-    heroEyebrow: "Junior developer · PHP and JavaScript/TypeScript",
+    heroEyebrow: "Full-stack developer · PHP and JavaScript/TypeScript",
     heroDescription:
-      "Junior developer at Essentia Group, working with PHP and JavaScript/TypeScript. I am studying AI agents, skills and plugins, and building cstack for Codex and Claude Code.",
+      "At Essentia Group, I maintain and evolve e-commerce systems, from microservices to ERP integrations. On my own, I build cstack, a plugin for Codex and Claude Code.",
+    viewProjects: "View projects",
     contactCta: "Get in touch",
-    photoAlt: "Carlos Henrique wearing a motorcycle helmet",
+    photoAlt: "Portrait of Carlos Henrique",
     facts: [
-      ["Based", "Palhoça, SC, Brazil"],
+      ["Based", "Florianópolis, SC, Brazil"],
       ["Focus", "PHP · JavaScript · TypeScript"],
       ["Now", "Essentia Group · cstack"],
     ],
-    viewProjects: "View projects",
     aboutTitle: "About me",
     aboutParagraphs: [
       "I am a junior developer at Essentia Group, working with PHP and JavaScript/TypeScript. I contribute to the development and maintenance of e-commerce platforms.",
@@ -276,17 +276,17 @@ export const portfolioContent = {
     },
     navigationLabel: "Navegação principal",
     languageLabel: "Switch language to English",
-    heroEyebrow: "Desenvolvedor júnior · PHP e JavaScript/TypeScript",
+    heroEyebrow: "Desenvolvedor full stack · PHP e JavaScript/TypeScript",
     heroDescription:
-      "Desenvolvedor júnior na Essentia Group, trabalhando com PHP e JavaScript/TypeScript. Estudo agentes de IA, skills e plugins, e desenvolvo o cstack para Codex e Claude Code.",
+      "Na Essentia Group, mantenho e evoluo sistemas de e-commerce, de microsserviços a integrações com o ERP. Por conta própria, desenvolvo o cstack, um plugin para Codex e Claude Code.",
+    viewProjects: "Ver projetos",
     contactCta: "Entrar em contato",
-    photoAlt: "Carlos Henrique usando capacete de motociclista",
+    photoAlt: "Retrato de Carlos Henrique",
     facts: [
-      ["Base", "Palhoça, SC, Brasil"],
+      ["Base", "Florianópolis, SC, Brasil"],
       ["Foco", "PHP · JavaScript · TypeScript"],
       ["Agora", "Essentia Group · cstack"],
     ],
-    viewProjects: "Ver projetos",
     aboutTitle: "Sobre mim",
     aboutParagraphs: [
       "Sou desenvolvedor júnior na Essentia Group, trabalhando com PHP e JavaScript/TypeScript. Contribuo para o desenvolvimento e a manutenção de plataformas de e-commerce.",

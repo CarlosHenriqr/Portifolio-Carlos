@@ -23,10 +23,12 @@ export const stackGroups = [
   { id: "languages", items: ["PHP", "TypeScript", "JavaScript", "SQL"] },
   { id: "backend", items: ["Node.js", "NestJS", "Express", "Prisma", "REST APIs"] },
   { id: "frontend", items: ["React", "Next.js", "Tailwind CSS", "TanStack Query"] },
-  { id: "data", items: ["PostgreSQL", "MySQL", "Supabase", "SQLite", "Firebase"] },
+  { id: "data", items: ["PostgreSQL", "MySQL", "Supabase"] },
   { id: "ai", items: ["AI Agents", "Skills & Plugins", "Agent Orchestration"] },
   { id: "tooling", items: ["Docker", "Git / GitHub", "CI/CD", "Cloudflare"] },
 ] as const;
+
+export type Technology = (typeof stackGroups)[number]["items"][number];
 
 export const projects = [
   {

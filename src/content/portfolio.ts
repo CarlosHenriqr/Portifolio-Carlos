@@ -1,11 +1,17 @@
 export type Language = "en" | "pt";
 
-type ProjectCopy = { name: string; type: string; context: string; challenge: string; decision: string };
+type ProjectCopy = {
+  name: string;
+  type: string;
+  context: string;
+  challenge: string;
+  decision: string;
+};
+export const navIds = ["sobre", "stack", "projetos", "jornada", "contato"] as const;
+
 type JourneyCopy = { period: string; company: string; role: string; description: string };
 
 export const journeyIds = ["essentiaGroup", "intelbras", "icamed"] as const;
-
-export const navIds = ["sobre", "stack", "projetos", "jornada", "contato"] as const;
 
 export const stack = [
   "PHP",
@@ -27,7 +33,7 @@ export const stack = [
   "Docker",
   "Git / GitHub",
   "CI/CD",
-  "Cloud"
+  "Cloud",
 ];
 
 export const projects = [
@@ -88,18 +94,6 @@ type Fact = readonly [label: string, value: string];
 
 export type PortfolioCopy = {
   nav: Record<(typeof navIds)[number], string>;
-  navigationLabel: string;
-  languageLabel: string;
-  heroEyebrow: string;
-  heroDescription: string;
-  viewProjects: string;
-  contactCta: string;
-  photoAlt: string;
-  facts: readonly Fact[];
-  aboutTitle: string;
-  aboutParagraphs: readonly [string, string];
-  personalFacts: readonly Fact[];
-  technologiesTitle: string;
   selectedWork: string;
   projectsTitle: string;
   projectsIntro: string;
@@ -111,6 +105,18 @@ export type PortfolioCopy = {
   nextProject: string;
   allRepositories: string;
   projects: Record<(typeof projects)[number]["id"], ProjectCopy>;
+  navigationLabel: string;
+  languageLabel: string;
+  heroEyebrow: string;
+  heroDescription: string;
+  contactCta: string;
+  photoAlt: string;
+  facts: readonly Fact[];
+  viewProjects: string;
+  aboutTitle: string;
+  aboutParagraphs: readonly [string, string];
+  personalFacts: readonly Fact[];
+  technologiesTitle: string;
   journeyTitle: string;
   journey: Record<(typeof journeyIds)[number], JourneyCopy>;
   contactTitle: string;
@@ -128,30 +134,6 @@ export const portfolioContent = {
       jornada: "Journey",
       contato: "Contact",
     },
-    navigationLabel: "Main navigation",
-    languageLabel: "Mudar idioma para português",
-    heroEyebrow: "Junior developer · PHP and JavaScript/TypeScript",
-    heroDescription:
-      "Junior developer at Essentia Group, working with PHP and JavaScript/TypeScript. I am studying AI agents, skills and plugins, and building cstack for Codex and Claude Code.",
-    viewProjects: "View projects",
-    contactCta: "Get in touch",
-    photoAlt: "Carlos Henrique wearing a motorcycle helmet",
-    facts: [
-      ["Based", "Palhoça, SC, Brazil"],
-      ["Focus", "PHP · JavaScript · TypeScript"],
-      ["Now", "Essentia Group · cstack"],
-    ],
-    aboutTitle: "About me",
-    aboutParagraphs: [
-      "I am a junior developer at Essentia Group, working with PHP and JavaScript/TypeScript. I contribute to the development and maintenance of e-commerce platforms.",
-      "Alongside my work, I am studying AI agents, skills and plugins. cstack is my own plugin for Codex and Claude Code, and a featured project in this portfolio.",
-    ],
-    personalFacts: [
-      ["Name", "Carlos Henrique Ramos"],
-      ["Location", "Palhoça, SC, Brazil"],
-      ["Languages", "Portuguese · English C1"],
-    ],
-    technologiesTitle: "Technologies",
     selectedWork: "Selected work",
     projectsTitle: "Projects",
     projectsIntro:
@@ -163,12 +145,6 @@ export const portfolioContent = {
     previousProject: "Previous project",
     nextProject: "Next project",
     allRepositories: "View all repositories",
-    journeyTitle: "Journey",
-    contactTitle: "Contact",
-    contactHeading: ["Have a problem to", "solve?"],
-    contactDescription:
-      "I am open to discussing development opportunities and projects where APIs, data and thoughtful implementation can make a difference.",
-    sendEmail: "Send email",
     projects: {
       cstack: {
         name: "cstack",
@@ -205,8 +181,7 @@ export const portfolioContent = {
         type: "Weather dashboard · REST API",
         context:
           "Backend API for current conditions, five-day and hourly forecasts, weather details such as sunrise and pressure, city alerts, favorites with weather for all saved cities, and account authentication. Integrated with OpenWeatherMap.",
-        challenge:
-          "Protect accounts and validate untrusted inputs in a public API.",
+        challenge: "Protect accounts and validate untrusted inputs in a public API.",
         decision:
           "Use 15-minute access tokens and seven-day refresh tokens, bcrypt, Zod, input sanitization, Helmet and rate limits on login and registration. Separate controllers, services and repositories.",
       },
@@ -221,6 +196,31 @@ export const portfolioContent = {
           "Derive companyId from authenticated identity, apply action-level RBAC, change stock only through auditable movements, and complete each sale in one idempotent transaction.",
       },
     },
+    navigationLabel: "Main navigation",
+    languageLabel: "Mudar idioma para português",
+    heroEyebrow: "Junior developer · PHP and JavaScript/TypeScript",
+    heroDescription:
+      "Junior developer at Essentia Group, working with PHP and JavaScript/TypeScript. I am studying AI agents, skills and plugins, and building cstack for Codex and Claude Code.",
+    contactCta: "Get in touch",
+    photoAlt: "Carlos Henrique wearing a motorcycle helmet",
+    facts: [
+      ["Based", "Palhoça, SC, Brazil"],
+      ["Focus", "PHP · JavaScript · TypeScript"],
+      ["Now", "Essentia Group · cstack"],
+    ],
+    viewProjects: "View projects",
+    aboutTitle: "About me",
+    aboutParagraphs: [
+      "I am a junior developer at Essentia Group, working with PHP and JavaScript/TypeScript. I contribute to the development and maintenance of e-commerce platforms.",
+      "Alongside my work, I am studying AI agents, skills and plugins. cstack is my own plugin for Codex and Claude Code, and a featured project in this portfolio.",
+    ],
+    personalFacts: [
+      ["Name", "Carlos Henrique Ramos"],
+      ["Location", "Palhoça, SC, Brazil"],
+      ["Languages", "Portuguese · English C1"],
+    ],
+    technologiesTitle: "Technologies",
+    journeyTitle: "Journey",
     journey: {
       essentiaGroup: {
         period: "Set 2026 — Present",
@@ -244,6 +244,11 @@ export const portfolioContent = {
           "Technical support for healthcare clinics, diagnosing software, hardware, operating system and connectivity issues.",
       },
     },
+    contactTitle: "Contact",
+    contactHeading: ["Have a problem to", "solve?"],
+    contactDescription:
+      "I am open to discussing development opportunities and projects where APIs, data and thoughtful implementation can make a difference.",
+    sendEmail: "Send email",
   },
   pt: {
     nav: {
@@ -253,30 +258,6 @@ export const portfolioContent = {
       jornada: "Jornada",
       contato: "Contato",
     },
-    navigationLabel: "Navegação principal",
-    languageLabel: "Switch language to English",
-    heroEyebrow: "Desenvolvedor júnior · PHP e JavaScript/TypeScript",
-    heroDescription:
-      "Desenvolvedor júnior na Essentia Group, trabalhando com PHP e JavaScript/TypeScript. Estudo agentes de IA, skills e plugins, e desenvolvo o cstack para Codex e Claude Code.",
-    viewProjects: "Ver projetos",
-    contactCta: "Entrar em contato",
-    photoAlt: "Carlos Henrique usando capacete de motociclista",
-    facts: [
-      ["Base", "Palhoça, SC, Brasil"],
-      ["Foco", "PHP · JavaScript · TypeScript"],
-      ["Agora", "Essentia Group · cstack"],
-    ],
-    aboutTitle: "Sobre mim",
-    aboutParagraphs: [
-      "Sou desenvolvedor júnior na Essentia Group, trabalhando com PHP e JavaScript/TypeScript. Contribuo para o desenvolvimento e a manutenção de plataformas de e-commerce.",
-      "Paralelamente, estudo agentes de IA, skills e plugins. O cstack é meu plugin para Codex e Claude Code e um dos projetos em destaque neste portfólio.",
-    ],
-    personalFacts: [
-      ["Nome", "Carlos Henrique Ramos"],
-      ["Local", "Palhoça, SC, Brasil"],
-      ["Idiomas", "Português · Inglês C1"],
-    ],
-    technologiesTitle: "Tecnologias",
     selectedWork: "Trabalho selecionado",
     projectsTitle: "Projetos",
     projectsIntro:
@@ -288,12 +269,6 @@ export const portfolioContent = {
     previousProject: "Projeto anterior",
     nextProject: "Próximo projeto",
     allRepositories: "Ver todos os repositórios",
-    journeyTitle: "Jornada",
-    contactTitle: "Contato",
-    contactHeading: ["Tem um problema para", "resolver?"],
-    contactDescription:
-      "Estou aberto a conversar sobre oportunidades de desenvolvimento e projetos em que APIs, dados e uma implementação cuidadosa façam diferença.",
-    sendEmail: "Enviar e-mail",
     projects: {
       cstack: {
         name: "cstack",
@@ -330,8 +305,7 @@ export const portfolioContent = {
         type: "Dashboard climático · API REST",
         context:
           "API backend para clima atual, previsão de cinco dias e por hora, detalhes como nascer do sol e pressão, alertas por cidade, favoritas com clima de todas de uma vez e autenticação. Integrada à OpenWeatherMap.",
-        challenge:
-          "Proteger contas e validar entradas não confiáveis em uma API pública.",
+        challenge: "Proteger contas e validar entradas não confiáveis em uma API pública.",
         decision:
           "Usar access tokens de 15 minutos e refresh tokens de sete dias, bcrypt, Zod, sanitização de entradas, Helmet e rate limit em login e cadastro. Separar controllers, services e repositories.",
       },
@@ -346,6 +320,31 @@ export const portfolioContent = {
           "Obter companyId da identidade autenticada, aplicar RBAC por ação, alterar estoque apenas por movimentações auditáveis e concluir cada venda em uma transação idempotente.",
       },
     },
+    navigationLabel: "Navegação principal",
+    languageLabel: "Switch language to English",
+    heroEyebrow: "Desenvolvedor júnior · PHP e JavaScript/TypeScript",
+    heroDescription:
+      "Desenvolvedor júnior na Essentia Group, trabalhando com PHP e JavaScript/TypeScript. Estudo agentes de IA, skills e plugins, e desenvolvo o cstack para Codex e Claude Code.",
+    contactCta: "Entrar em contato",
+    photoAlt: "Carlos Henrique usando capacete de motociclista",
+    facts: [
+      ["Base", "Palhoça, SC, Brasil"],
+      ["Foco", "PHP · JavaScript · TypeScript"],
+      ["Agora", "Essentia Group · cstack"],
+    ],
+    viewProjects: "Ver projetos",
+    aboutTitle: "Sobre mim",
+    aboutParagraphs: [
+      "Sou desenvolvedor júnior na Essentia Group, trabalhando com PHP e JavaScript/TypeScript. Contribuo para o desenvolvimento e a manutenção de plataformas de e-commerce.",
+      "Paralelamente, estudo agentes de IA, skills e plugins. O cstack é meu plugin para Codex e Claude Code e um dos projetos em destaque neste portfólio.",
+    ],
+    personalFacts: [
+      ["Nome", "Carlos Henrique Ramos"],
+      ["Local", "Palhoça, SC, Brasil"],
+      ["Idiomas", "Português · Inglês C1"],
+    ],
+    technologiesTitle: "Tecnologias",
+    journeyTitle: "Jornada",
     journey: {
       essentiaGroup: {
         period: "Set 2026 — Atual",
@@ -369,6 +368,11 @@ export const portfolioContent = {
           "Suporte técnico em clínicas de saúde, diagnosticando problemas de software, hardware, sistemas operacionais e conectividade.",
       },
     },
+    contactTitle: "Contato",
+    contactHeading: ["Tem um problema para", "resolver?"],
+    contactDescription:
+      "Estou aberto a conversar sobre oportunidades de desenvolvimento e projetos em que APIs, dados e uma implementação cuidadosa façam diferença.",
+    sendEmail: "Enviar e-mail",
   },
 } satisfies Record<Language, PortfolioCopy>;
 

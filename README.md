@@ -84,7 +84,7 @@ A aplicação ficará disponível no endereço exibido no terminal (por padrão,
 | --- | --- | --- |
 | **Taskio** | Plataforma que conecta freelancers e empresas, com vagas, candidaturas, matching e avaliações (React, TypeScript, Node.js, Prisma, PostgreSQL) | [Demo](https://task-io-7d3.pages.dev/) · [Front-end](https://github.com/CarlosHenriqr/Taskio-Front) · [API](https://github.com/CarlosHenriqr/Taskio-API) |
 | **CORA ERP** | Sistema de gestão para micro e pequenas empresas — vendas, estoque, clientes e financeiro (Next.js, NestJS, Prisma, PostgreSQL) | [Site](https://www.techcora.com.br/) · [Repositório](https://github.com/CarlosHenriqr/CORA-ERP) |
-| **Aura Weather** | API REST de clima integrada à OpenWeatherMap, com cidades favoritas, alertas e autenticação JWT (Node.js, Express, Prisma, PostgreSQL) | [Repositório](https://github.com/CarlosHenriqr/Aura-Weather) |
+| **Aura Weather** | Dashboard de clima com API REST própria, integrada à OpenWeatherMap, com cidades favoritas, alertas e autenticação JWT (React, Node.js, Express, Prisma, PostgreSQL) | [Repositório](https://github.com/CarlosHenriqr/Aura-Weather) |
 | **Gestão de Ativos** | Plataforma interna de controle de patrimônio, com responsáveis, centro de custo, fotos e exportação em CSV (PHP, MySQL) | Repositório privado |
 | **cstack** | Plugin de agente de código para Codex e Claude Code, com playbooks de investigação, arquitetura e ciclo de PR | Repositório privado |
 

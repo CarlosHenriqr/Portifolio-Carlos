@@ -60,12 +60,13 @@ function ProjectPage() {
 
       {image && (
         <Reveal className="mt-16">
-          {/* Phones show a readable part of the screen instead of shrinking all of it. */}
           <img
-            {...image}
+            src={image.src}
+            width={image.width}
+            height={image.height}
             alt={project.imageAlt ?? ""}
             decoding="async"
-            className="w-full rounded-lg border border-border object-cover max-sm:aspect-4/3 max-sm:object-[42%_0]"
+            className={`w-full rounded-lg border border-border object-cover ${image.phoneCrop}`}
           />
         </Reveal>
       )}

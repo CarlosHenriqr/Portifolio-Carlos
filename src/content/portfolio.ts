@@ -232,6 +232,8 @@ export const portfolioContent = {
       "aura-weather": {
         name: "Aura Weather",
         type: "Weather dashboard · REST API",
+        imageAlt:
+          "Aura Weather showing Florianópolis: 24 degrees with drizzle, a rain alert, hourly and five-day forecasts, wind, sun, humidity and pressure.",
         summary:
           "A REST API for current weather, forecasts, city alerts and favorites, integrated with OpenWeatherMap.",
         context:
@@ -387,6 +389,8 @@ export const portfolioContent = {
       "aura-weather": {
         name: "Aura Weather",
         type: "Dashboard climático · API REST",
+        imageAlt:
+          "Aura Weather mostrando Florianópolis: 24 graus com garoa, alerta de chuva, previsão por hora e de cinco dias, vento, sol, umidade e pressão.",
         summary:
           "API REST de clima atual, previsões, alertas por cidade e favoritas, integrada à OpenWeatherMap.",
         context:

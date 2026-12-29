@@ -6,16 +6,16 @@ import { JourneySection } from "@/components/sections/JourneySection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { StackSection } from "@/components/sections/StackSection";
 import { useLanguage } from "@/lib/language";
-import { pageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: pageMeta({
+  head: () =>
+    pageHead({
       title: "Carlos Henrique Ramos — Full-Stack Developer",
       description:
         "Full-stack developer working on e-commerce systems, microservices and ERP integrations at Essentia Group. Creator of cstack for Codex and Claude Code.",
+      path: "/",
     }),
-  }),
   component: Index,
 });
 

@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://carloshenriqr-portifolio-carlos.carloshenriqueramos41.workers.dev/sitemap.xml

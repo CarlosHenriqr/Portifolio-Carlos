@@ -3,16 +3,16 @@ import { ArrowUpRight } from "lucide-react";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
 import { contactLinks, projects } from "@/content/portfolio";
 import { useLanguage } from "@/lib/language";
-import { pageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/projetos/")({
-  head: () => ({
-    meta: pageMeta({
+  head: () =>
+    pageHead({
       title: "Projects — Carlos Henrique Ramos",
       description:
         "Personal and professional projects by Carlos Henrique Ramos: coding agent plugin, freelance platform, multi-tenant ERP, asset management and weather dashboard.",
+      path: "/projetos",
     }),
-  }),
   component: ProjectsPage,
 });
 

@@ -5,7 +5,7 @@ import { Reveal } from "@/components/Reveal";
 import { portfolioContent, projects, type PortfolioCopy } from "@/content/portfolio";
 import { projectImages } from "@/content/project-images";
 import { useLanguage } from "@/lib/language";
-import { pageMeta } from "@/lib/seo";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/projetos/$id")({
   loader: ({ params }) => {
@@ -15,10 +15,13 @@ export const Route = createFileRoute("/projetos/$id")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) return {};
-    const { name, summary } = portfolioContent.en.projects[projects[loaderData.index].id];
-    return {
-      meta: pageMeta({ title: `${name} — Carlos Henrique Ramos`, description: summary }),
-    };
+    const { id } = projects[loaderData.index];
+    const { name, summary } = portfolioContent.en.projects[id];
+    return pageHead({
+      title: `${name} — Carlos Henrique Ramos`,
+      description: summary,
+      path: `/projetos/${id}`,
+    });
   },
   component: ProjectPage,
 });

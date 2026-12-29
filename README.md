@@ -2,7 +2,7 @@
 
 Site pessoal e portfólio profissional de **Carlos Henrique Ramos**, desenvolvedor full stack, atualmente na Essentia Group. O projeto apresenta trajetória, tecnologias e projetos selecionados, com conteúdo em português e inglês.
 
-🌐 **Acesse:** [https://carloshenriqr-portifolio-carlos.carloshenriqueramos41.workers.dev/](https://carloshenriqr-portifolio-carlos.carloshenriqueramos41.workers.dev/)
+🌐 **Acesse:** [https://carloshenrique.pages.dev/](https://carloshenrique.pages.dev/)
 
 ## Sobre o projeto
 
@@ -15,7 +15,7 @@ Este repositório contém o código-fonte do meu portfólio: uma aplicação web
 - **Página para cada projeto** — contexto, desafio, decisão técnica e tecnologias, com links para demo ou repositório
 - **Animações e rolagem suave** — Motion, Lenis e metal-fx, respeitando a preferência por movimento reduzido
 - **SEO básico** — sitemap gerado pela própria aplicação (`/sitemap.xml`)
-- **Deploy contínuo** — publicação na Cloudflare Workers
+- **Deploy contínuo** — publicação no Cloudflare Pages
 
 ## Stack
 
@@ -26,7 +26,7 @@ Este repositório contém o código-fonte do meu portfólio: uma aplicação web
 | Interface | Tailwind CSS 4, Radix UI (shadcn/ui), Lucide |
 | Animação | Motion, Lenis, metal-fx, Galaxy (React Bits) |
 | Qualidade | ESLint, Prettier |
-| Deploy | Cloudflare Workers |
+| Deploy | Cloudflare Pages |
 
 ## Estrutura do projeto
 

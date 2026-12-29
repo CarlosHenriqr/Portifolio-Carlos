@@ -1,5 +1,5 @@
 /** Public address, without a trailing slash. The only place to change when the domain changes. */
-export const SITE_URL = "https://carloshenriqr-portifolio-carlos.carloshenriqueramos41.workers.dev";
+export const SITE_URL = "https://carloshenrique.pages.dev";
 
 const shareImage = {
   url: `${SITE_URL}/og.png`,

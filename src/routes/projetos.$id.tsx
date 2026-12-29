@@ -28,7 +28,7 @@ function ProjectPage() {
   const { copy } = useLanguage();
   const { id, tags, href } = projects[index];
   const project: PortfolioCopy["projects"][typeof id] = copy.projects[id];
-  const image = projectImages[id];
+  const images = projectImages[id];
   const next = projects[(index + 1) % projects.length];
 
   return (
@@ -58,17 +58,37 @@ function ProjectPage() {
         </div>
       </Reveal>
 
-      {image && (
-        <Reveal className="mt-16">
-          <img
-            src={image.src}
-            width={image.width}
-            height={image.height}
-            alt={project.imageAlt ?? ""}
-            decoding="async"
-            className={`w-full rounded-lg border border-border object-cover ${image.phoneCrop}`}
-          />
-        </Reveal>
+      {images && (
+        <div className="mt-16 grid gap-x-5 gap-y-10 md:grid-cols-2">
+          {images.map((image, position) => {
+            const text = project.images?.[position];
+            return (
+              <Reveal key={image.src} className={position === 0 ? "md:col-span-2" : undefined}>
+                <figure>
+                  <a
+                    href={image.src}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember"
+                  >
+                    <img
+                      src={image.src}
+                      width={image.width}
+                      height={image.height}
+                      alt={text?.alt ?? ""}
+                      loading={position === 0 ? undefined : "lazy"}
+                      decoding="async"
+                      className={`w-full rounded-lg border border-border object-cover transition-colors hover:border-ember/50 ${image.phoneCrop}`}
+                    />
+                  </a>
+                  <figcaption className="mt-3 text-sm text-muted-foreground">
+                    {text?.caption}
+                  </figcaption>
+                </figure>
+              </Reveal>
+            );
+          })}
+        </div>
       )}
 
       <Reveal className="mt-20 grid gap-12 border-t border-border pt-12 md:grid-cols-2 md:gap-16">

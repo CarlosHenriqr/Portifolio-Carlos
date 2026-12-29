@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Github } from "lucide-react";
 import { MetalLink } from "@/components/MetalLink";
 import { Reveal } from "@/components/Reveal";
 import { portfolioContent, projects, type PortfolioCopy } from "@/content/portfolio";
@@ -29,7 +29,9 @@ export const Route = createFileRoute("/projetos/$id")({
 function ProjectPage() {
   const { index } = Route.useLoaderData();
   const { copy } = useLanguage();
-  const { id, tags, href } = projects[index];
+  const entry = projects[index];
+  const { id, tags, href } = entry;
+  const repo = "repo" in entry ? entry.repo : undefined;
   const project: PortfolioCopy["projects"][typeof id] = copy.projects[id];
   const images = projectImages[id];
   const next = projects[(index + 1) % projects.length];
@@ -50,13 +52,23 @@ function ProjectPage() {
         </h1>
         <p className="mt-5 text-muted-foreground">{project.type}</p>
         <p className="mt-10 max-w-3xl text-lg leading-relaxed sm:text-xl">{project.context}</p>
-        <div className="mt-10">
+        <div className="mt-10 flex flex-wrap gap-3">
           {href ? (
             <MetalLink href={href} external>
               {copy.viewProject} <ArrowUpRight className="h-4 w-4" />
             </MetalLink>
           ) : (
             <p className="text-sm text-muted-foreground">{copy.privateProject}</p>
+          )}
+          {repo && (
+            <a
+              href={repo}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-sm border border-border px-6 py-3 text-sm font-semibold transition-colors hover:border-ember hover:text-ember"
+            >
+              <Github className="h-4 w-4" /> {copy.viewRepository}
+            </a>
           )}
         </div>
       </Reveal>

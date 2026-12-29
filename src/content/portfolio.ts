@@ -37,6 +37,7 @@ export const projects = [
     id: "cstack",
     tags: ["Codex", "Claude Code", "27 skills", "SessionStart hook", "Model routing"],
     href: "https://cstack-two.vercel.app/",
+    repo: "https://github.com/CarlosHenriqr/cstack",
   },
   {
     id: "taskio",
@@ -94,7 +95,12 @@ export const projects = [
     ],
     href: "https://www.techcora.com.br/",
   },
-] as const satisfies readonly { id: string; tags: readonly string[]; href?: string }[];
+] as const satisfies readonly {
+  id: string;
+  tags: readonly string[];
+  href?: string;
+  repo?: string;
+}[];
 
 export type ProjectId = (typeof projects)[number]["id"];
 
@@ -125,6 +131,7 @@ export type PortfolioCopy = {
   decision: string;
   privateProject: string;
   viewProject: string;
+  viewRepository: string;
   readCase: string;
   allProjects: string;
   nextProject: string;
@@ -189,6 +196,7 @@ export const portfolioContent = {
     decision: "Technical decision",
     privateProject: "The code for this project is not public.",
     viewProject: "View project",
+    viewRepository: "View repository",
     readCase: "Read the case",
     allProjects: "All projects",
     nextProject: "Next project",
@@ -207,7 +215,7 @@ export const portfolioContent = {
         summary:
           "My coding workflow packaged as 27 skills for Codex and Claude Code, with an orchestrator that routes each session to the right playbook.",
         context:
-          "The public my-skills repository packages my coding workflow into 27 skills, installable on Codex and Claude Code. Its orchestrator routes each session to a playbook for investigation, design, implementation, review, cleanup or Jira delivery. It also includes delegated agents, role-based model configuration and invariant checks.",
+          "The public cstack repository packages my coding workflow into 27 skills, installable on Codex and Claude Code. Its orchestrator routes each session to a playbook for investigation, design, implementation, review, cleanup or Jira delivery. It also includes delegated agents, role-based model configuration and invariant checks.",
         challenge:
           "After each upgrade, the SessionStart hook needs approval again. If routing is silently lost, another plugin may take over or the session may continue without cstack.",
         decision:
@@ -362,6 +370,7 @@ export const portfolioContent = {
     decision: "Decisão técnica",
     privateProject: "O código deste projeto não é público.",
     viewProject: "Ver projeto",
+    viewRepository: "Ver repositório",
     readCase: "Ler o caso",
     allProjects: "Todos os projetos",
     nextProject: "Próximo projeto",
@@ -380,7 +389,7 @@ export const portfolioContent = {
         summary:
           "Meu fluxo de trabalho empacotado em 27 skills para Codex e Claude Code, com um orquestrador que leva cada sessão ao playbook certo.",
         context:
-          "O repositório público my-skills empacota meu fluxo de trabalho em 27 skills instaláveis no Codex e no Claude Code. O orquestrador classifica cada sessão e encaminha a tarefa para um playbook de investigação, desenho, implementação, revisão, limpeza ou entrega no Jira. Também inclui agentes delegados, configuração de modelos por papel e checks de invariantes.",
+          "O repositório público cstack empacota meu fluxo de trabalho em 27 skills instaláveis no Codex e no Claude Code. O orquestrador classifica cada sessão e encaminha a tarefa para um playbook de investigação, desenho, implementação, revisão, limpeza ou entrega no Jira. Também inclui agentes delegados, configuração de modelos por papel e checks de invariantes.",
         challenge:
           "Após cada atualização, o hook SessionStart precisa ser aprovado novamente. Se o roteamento se perder sem aviso, outro plugin pode assumir ou a sessão pode seguir sem o cstack.",
         decision:

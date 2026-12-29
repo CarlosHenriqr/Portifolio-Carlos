@@ -86,7 +86,7 @@ A aplicação ficará disponível no endereço exibido no terminal (por padrão,
 | **CORA ERP** | Sistema de gestão para micro e pequenas empresas — vendas, estoque, clientes e financeiro (Next.js, NestJS, Prisma, PostgreSQL) | [Site](https://www.techcora.com.br/) · [Repositório](https://github.com/CarlosHenriqr/CORA-ERP) |
 | **Aura Weather** | Dashboard de clima com API REST própria, integrada à OpenWeatherMap, com cidades favoritas, alertas e autenticação JWT (React, Node.js, Express, Prisma, PostgreSQL) | [Repositório](https://github.com/CarlosHenriqr/Aura-Weather) |
 | **Gestão de Ativos** | Plataforma interna de controle de patrimônio, com responsáveis, centro de custo, fotos e exportação em CSV (PHP, MySQL) | Repositório privado |
-| **cstack** | Plugin de agente de código para Codex e Claude Code, com playbooks de investigação, arquitetura e ciclo de PR | [Site](https://cstack-two.vercel.app/) · [Repositório](https://github.com/CarlosHenriqr/my-skills) |
+| **cstack** | Plugin de agente de código para Codex e Claude Code, com playbooks de investigação, arquitetura e ciclo de PR | [Site](https://cstack-two.vercel.app/) · [Repositório](https://github.com/CarlosHenriqr/cstack) |
 
 ## Sobre o autor
 

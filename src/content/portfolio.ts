@@ -35,8 +35,8 @@ export type Technology = (typeof stackGroups)[number]["items"][number];
 export const projects = [
   {
     id: "cstack",
-    tags: ["Codex", "Claude Code", "25 skills", "SessionStart hook", "Model routing"],
-    href: undefined,
+    tags: ["Codex", "Claude Code", "27 skills", "SessionStart hook", "Model routing"],
+    href: "https://cstack-two.vercel.app/",
   },
   {
     id: "taskio",
@@ -203,11 +203,11 @@ export const portfolioContent = {
     projects: {
       cstack: {
         name: "cstack",
-        type: "Coding agent plugin · v0.15.6 · Private repository",
+        type: "Coding agent plugin · v0.16.3 · Public repository",
         summary:
-          "My coding workflow packaged as 25 skills for Codex and Claude Code, with an orchestrator that routes each session to the right playbook.",
+          "My coding workflow packaged as 27 skills for Codex and Claude Code, with an orchestrator that routes each session to the right playbook.",
         context:
-          "The private my-skills repository packages my coding workflow into 25 skills, installable on Codex and Claude Code. Its orchestrator routes each session to a playbook for investigation, design, implementation, review, cleanup or Jira delivery. It also includes delegated agents, role-based model configuration and invariant checks.",
+          "The public my-skills repository packages my coding workflow into 27 skills, installable on Codex and Claude Code. Its orchestrator routes each session to a playbook for investigation, design, implementation, review, cleanup or Jira delivery. It also includes delegated agents, role-based model configuration and invariant checks.",
         challenge:
           "After each upgrade, the SessionStart hook needs approval again. If routing is silently lost, another plugin may take over or the session may continue without cstack.",
         decision:
@@ -376,11 +376,11 @@ export const portfolioContent = {
     projects: {
       cstack: {
         name: "cstack",
-        type: "Plugin de agente de código · v0.15.6 · Repositório privado",
+        type: "Plugin de agente de código · v0.16.3 · Repositório público",
         summary:
-          "Meu fluxo de trabalho empacotado em 25 skills para Codex e Claude Code, com um orquestrador que leva cada sessão ao playbook certo.",
+          "Meu fluxo de trabalho empacotado em 27 skills para Codex e Claude Code, com um orquestrador que leva cada sessão ao playbook certo.",
         context:
-          "O repositório privado my-skills empacota meu fluxo de trabalho em 25 skills instaláveis no Codex e no Claude Code. O orquestrador classifica cada sessão e encaminha a tarefa para um playbook de investigação, desenho, implementação, revisão, limpeza ou entrega no Jira. Também inclui agentes delegados, configuração de modelos por papel e checks de invariantes.",
+          "O repositório público my-skills empacota meu fluxo de trabalho em 27 skills instaláveis no Codex e no Claude Code. O orquestrador classifica cada sessão e encaminha a tarefa para um playbook de investigação, desenho, implementação, revisão, limpeza ou entrega no Jira. Também inclui agentes delegados, configuração de modelos por papel e checks de invariantes.",
         challenge:
           "Após cada atualização, o hook SessionStart precisa ser aprovado novamente. Se o roteamento se perder sem aviso, outro plugin pode assumir ou a sessão pode seguir sem o cstack.",
         decision:

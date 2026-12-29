@@ -2,7 +2,7 @@
 
 Site pessoal e portfólio profissional de **Carlos Henrique Ramos**, desenvolvedor full stack, atualmente na Essentia Group. O projeto apresenta trajetória, tecnologias e projetos selecionados, com conteúdo em português e inglês.
 
-🌐 **Acesse:** [https://carloshenriqueramos.vercel.app/](https://carloshenriqueramos.vercel.app/)
+🌐 **Acesse:** [https://carloshenriquedev-beta.vercel.app/](https://carloshenriquedev-beta.vercel.app/)
 
 ## Sobre o projeto
 

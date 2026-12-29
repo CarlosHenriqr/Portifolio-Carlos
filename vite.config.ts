@@ -29,12 +29,7 @@ export default defineConfig(({ command, mode }) => ({
         client: { files: ["**/server/**"], specifiers: ["server-only"] },
       },
     }),
-    command === "build" &&
-      nitro({
-        defaultPreset: "cloudflare-pages",
-        // Project name on Cloudflare Pages: the site is served at <name>.pages.dev.
-        cloudflare: { wrangler: { name: "carloshenrique" } },
-      }),
+    command === "build" && nitro({ defaultPreset: "vercel" }),
     viteReact(),
   ],
 }));

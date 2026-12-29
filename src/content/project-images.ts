@@ -20,8 +20,8 @@ export const projectImages: Partial<Record<ProjectId, ProjectImage>> = {
   },
   "aura-weather": {
     src: auraWeather,
-    width: 1968,
-    height: 1148,
-    phoneCrop: "max-sm:aspect-4/5 max-sm:object-[17%_0]",
+    width: 1918,
+    height: 884,
+    phoneCrop: "max-sm:aspect-3/5 max-sm:object-[31.5%_0]",
   },
 };

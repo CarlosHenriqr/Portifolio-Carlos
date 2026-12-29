@@ -7,7 +7,7 @@ type ProjectCopy = {
   context: string;
   challenge: string;
   decision: string;
-  imageAlt?: string;
+  images?: readonly { alt: string; caption: string }[];
 };
 
 type JourneyCopy = {
@@ -216,8 +216,20 @@ export const portfolioContent = {
       taskio: {
         name: "Taskio",
         type: "Freelance platform · Final-year project",
-        imageAlt:
-          "Taskio job search: open jobs with budget, required skills and how well each one matches the freelancer.",
+        images: [
+          {
+            alt: "Taskio job search: open jobs with budget, required skills and how well each one matches the freelancer.",
+            caption: "Each job shows how well it matches the freelancer’s skills.",
+          },
+          {
+            alt: "Taskio freelancer dashboard: applications sent, work in progress, average rating, activity over the year and recommended jobs.",
+            caption: "Freelancer: applications, ratings and recommended jobs.",
+          },
+          {
+            alt: "Taskio job page seen by the company: budget, requirements, required technologies, completion status and candidates.",
+            caption: "Company: job details, required skills and candidates.",
+          },
+        ],
         summary:
           "A platform connecting freelancers and companies, with job posts, applications, matching, reviews and plans.",
         context:
@@ -242,8 +254,12 @@ export const portfolioContent = {
       "aura-weather": {
         name: "Aura Weather",
         type: "Weather dashboard · REST API",
-        imageAlt:
-          "Aura Weather showing Florianópolis: 25 degrees with drizzle, humidity and rain alerts, hourly and five-day forecasts, wind, sun, humidity and pressure.",
+        images: [
+          {
+            alt: "Aura Weather showing Florianópolis: 25 degrees with drizzle, humidity and rain alerts, hourly and five-day forecasts, wind, sun, humidity and pressure.",
+            caption: "The background photo and the light follow the city and its weather.",
+          },
+        ],
         summary:
           "A weather dashboard with a React front end and its own REST API, with forecasts, city alerts and favorites.",
         context:
@@ -373,8 +389,20 @@ export const portfolioContent = {
       taskio: {
         name: "Taskio",
         type: "Plataforma freelancer · Projeto de TCC",
-        imageAlt:
-          "Busca de projetos do Taskio: vagas abertas com orçamento, habilidades exigidas e a compatibilidade de cada uma com o freelancer.",
+        images: [
+          {
+            alt: "Busca de projetos do Taskio: vagas abertas com orçamento, habilidades exigidas e a compatibilidade de cada uma com o freelancer.",
+            caption: "Cada vaga mostra a compatibilidade com as habilidades do freelancer.",
+          },
+          {
+            alt: "Dashboard do freelancer no Taskio: candidaturas enviadas, serviços em andamento, avaliação média, atividade no ano e projetos recomendados.",
+            caption: "Freelancer: candidaturas, avaliações e vagas recomendadas.",
+          },
+          {
+            alt: "Página de uma vaga vista pela empresa no Taskio: orçamento, requisitos, tecnologias obrigatórias, conclusão do projeto e candidatos.",
+            caption: "Empresa: detalhes da vaga, tecnologias exigidas e candidatos.",
+          },
+        ],
         summary:
           "Plataforma que conecta freelancers e empresas, com vagas, candidaturas, matching, avaliações e planos.",
         context:
@@ -399,8 +427,12 @@ export const portfolioContent = {
       "aura-weather": {
         name: "Aura Weather",
         type: "Dashboard climático · API REST",
-        imageAlt:
-          "Aura Weather mostrando Florianópolis: 25 graus com garoa, alertas de umidade e chuva, previsão por hora e de cinco dias, vento, sol, umidade e pressão.",
+        images: [
+          {
+            alt: "Aura Weather mostrando Florianópolis: 25 graus com garoa, alertas de umidade e chuva, previsão por hora e de cinco dias, vento, sol, umidade e pressão.",
+            caption: "A foto de fundo e a luz acompanham a cidade e o clima.",
+          },
+        ],
         summary:
           "Dashboard de clima com front-end em React e API REST própria, com previsões, alertas por cidade e favoritas.",
         context:

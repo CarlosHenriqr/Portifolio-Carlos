@@ -10,7 +10,7 @@ export const Route = createFileRoute("/projetos/")({
     meta: pageMeta({
       title: "Projects — Carlos Henrique Ramos",
       description:
-        "Personal and professional projects by Carlos Henrique Ramos: coding agent plugin, freelance platform, multi-tenant ERP, asset management and weather API.",
+        "Personal and professional projects by Carlos Henrique Ramos: coding agent plugin, freelance platform, multi-tenant ERP, asset management and weather dashboard.",
     }),
   }),
   component: ProjectsPage,

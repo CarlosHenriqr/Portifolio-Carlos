@@ -65,7 +65,17 @@ export const projects = [
   },
   {
     id: "aura-weather",
-    tags: ["Node.js", "Express", "PostgreSQL", "Prisma", "JWT", "Zod", "OpenWeatherMap"],
+    tags: [
+      "React",
+      "Node.js",
+      "Express",
+      "Prisma",
+      "PostgreSQL",
+      "Vite",
+      "JWT",
+      "Zod",
+      "OpenWeatherMap",
+    ],
     href: "https://github.com/CarlosHenriqr/Aura-Weather",
   },
   {
@@ -235,9 +245,9 @@ export const portfolioContent = {
         imageAlt:
           "Aura Weather showing Florianópolis: 24 degrees with drizzle, a rain alert, hourly and five-day forecasts, wind, sun, humidity and pressure.",
         summary:
-          "A REST API for current weather, forecasts, city alerts and favorites, integrated with OpenWeatherMap.",
+          "A weather dashboard with a React front end and its own REST API, with forecasts, city alerts and favorites.",
         context:
-          "Backend API for current conditions, five-day and hourly forecasts, weather details such as sunrise and pressure, city alerts, favorites with weather for all saved cities, and account authentication. Integrated with OpenWeatherMap.",
+          "A weather dashboard with a React front end and its own REST API, integrated with OpenWeatherMap. It shows current conditions, hourly and five-day forecasts and city alerts over a real photo of the place. People with an account can save their favorite cities.",
         challenge: "Protect accounts and validate untrusted inputs in a public API.",
         decision:
           "Use 15-minute access tokens and seven-day refresh tokens, bcrypt, Zod, input sanitization, Helmet and rate limits on login and registration. Separate controllers, services and repositories.",
@@ -392,9 +402,9 @@ export const portfolioContent = {
         imageAlt:
           "Aura Weather mostrando Florianópolis: 24 graus com garoa, alerta de chuva, previsão por hora e de cinco dias, vento, sol, umidade e pressão.",
         summary:
-          "API REST de clima atual, previsões, alertas por cidade e favoritas, integrada à OpenWeatherMap.",
+          "Dashboard de clima com front-end em React e API REST própria, com previsões, alertas por cidade e favoritas.",
         context:
-          "API backend para clima atual, previsão de cinco dias e por hora, detalhes como nascer do sol e pressão, alertas por cidade, favoritas com clima de todas de uma vez e autenticação. Integrada à OpenWeatherMap.",
+          "Dashboard de clima com front-end em React e API REST própria, integrada à OpenWeatherMap. Mostra o clima atual, a previsão por hora e de cinco dias e alertas por cidade, sobre uma foto real do lugar. Quem cria conta pode salvar cidades favoritas.",
         challenge: "Proteger contas e validar entradas não confiáveis em uma API pública.",
         decision:
           "Usar access tokens de 15 minutos e refresh tokens de sete dias, bcrypt, Zod, sanitização de entradas, Helmet e rate limit em login e cadastro. Separar controllers, services e repositories.",
